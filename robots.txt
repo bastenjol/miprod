@@ -1,0 +1,5 @@
+# robots.txt — miprod.bastien-enjolras.org
+# Site public du club photo : tout peut être exploré.
+
+User-agent: *
+Disallow:
