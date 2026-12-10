@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charte graphique · MiProd</title>
+<meta name="description" content="La charte graphique du club photo MiProd : filigrane, couleurs, typographie, formes, images et mise en page.">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Nunito+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+  /* Mise en page à sommaire latéral */
+  .charte { display: grid; grid-template-columns: 240px 1fr; }
+  .sommaire { position: sticky; top: 68px; align-self: start; height: calc(100vh - 68px); padding: 48px 28px; border-right: 1px solid rgba(244,241,236,.08); display: flex; flex-direction: column; gap: 4px; }
+  .sommaire p { font-family: var(--titre); font-weight: 800; font-size: 13px; letter-spacing: .22em; color: var(--rouge); margin: 0 0 16px; }
+  .sommaire a { text-decoration: none; color: var(--gris); font-weight: 700; font-size: 15px; padding: 8px 0 8px 14px; border-left: 2px solid transparent; transition: color .15s, border-color .15s; }
+  .sommaire a:hover { color: var(--craie); }
+  .sommaire a.actif { color: var(--craie); border-left-color: var(--rouge); }
+  .contenu { min-width: 0; }
+  .contenu .wrap { max-width: 1080px; margin: 0; }
+  .chap { position: relative; overflow: hidden; padding: clamp(40px, 5vw, 64px) 0 clamp(80px, 11vw, 140px); border-bottom: 1px solid rgba(244,241,236,.06); scroll-margin-top: 68px; }
+  .chap h2 { font-size: clamp(40px, 6vw, 80px); }
+  .chap .num { font-family: var(--titre); font-weight: 800; color: var(--rouge); font-size: 15px; letter-spacing: .2em; display: block; margin-bottom: 10px; }
+  .intro-chap { font-size: clamp(19px, 1.9vw, 24px); color: #d6d3ce; max-width: 40ch; margin-bottom: 48px; }
+
+  /* Couverture de la charte */
+  .ouverture { display: flex; align-items: center; padding-top: clamp(32px, 4vw, 56px) !important; padding-bottom: clamp(56px, 7vw, 96px) !important; }
+  .ouverture h1 { font-size: clamp(56px, 10vw, 150px); line-height: .95; margin-bottom: 28px; }
+  .principes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; margin-top: 64px; }
+  .principes div { border-top: 2px solid var(--rouge); padding-top: 16px; }
+  .principes h3 { font-size: 24px; margin-bottom: 6px; }
+  .principes p { color: var(--gris); font-size: 16px; margin: 0; }
+
+  /* Filigrane */
+  .logos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .logo-box { border-radius: 28px; aspect-ratio: 4/3; display: grid; place-items: center; position: relative; }
+  .logo-box img { width: 34%; height: auto; }
+  .logo-box small { position: absolute; left: 20px; bottom: 16px; font-size: 13px; font-weight: 700; letter-spacing: .08em; }
+  .logo-box .duo { display: flex; align-items: center; gap: 4%; width: 80%; justify-content: center; }
+  .logo-box .duo img { width: 26%; height: auto; }
+  .logo-box .duo span { font-family: var(--titre); font-weight: 800; font-size: clamp(34px, 5vw, 68px); color: var(--craie); line-height: 1; }
+  .logo-box.sombre { background: var(--nuit); border: 1px solid rgba(244,241,236,.12); }
+  .logo-box.clair { background: var(--papier); color: var(--nuit); }
+  .regles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 56px; }
+  .regle { background: var(--graphite); border-radius: 20px; padding: 24px; }
+  .regle .vis { height: 150px; border-radius: 12px; background: var(--nuit); display: grid; place-items: center; margin-bottom: 16px; position: relative; overflow: hidden; }
+  .regle .vis img { height: 110px; width: auto; }
+  .regle h3 { font-size: 19px; margin: 0 0 4px; }
+  .regle p { color: var(--gris); font-size: 15px; margin: 0; }
+  .non .vis::after { content: "✕"; position: absolute; top: 8px; right: 12px; color: var(--rouge); font-weight: 800; font-size: 22px; }
+  .oui .vis::after { content: "✓"; position: absolute; top: 8px; right: 12px; color: #6fd08c; font-weight: 800; font-size: 22px; }
+
+  /* Couleurs façon nuancier pleine largeur */
+  .nuancier { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 260px 200px; gap: 12px; }
+  .teinte { border-radius: 20px; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; cursor: pointer; position: relative; border: 1px solid rgba(244,241,236,.08); transition: transform .15s; font: inherit; text-align: left; color: inherit; }
+  .teinte:hover { transform: translateY(-3px); }
+  .teinte b { font-family: var(--titre); font-weight: 800; font-size: 26px; display: block; }
+  .teinte span { font-size: 14px; opacity: .85; display: block; }
+  .teinte .copie { position: absolute; top: 18px; right: 20px; font-size: 12px; font-weight: 700; letter-spacing: .08em; opacity: 0; transition: opacity .15s; }
+  .teinte:hover .copie, .teinte.ok .copie { opacity: .8; }
+  .t-nuit { grid-row: span 2; background: var(--nuit); color: var(--craie); }
+  .t-graphite { background: var(--graphite); color: var(--craie); }
+  .t-rouge { background: var(--rouge); color: var(--nuit); }
+  .t-craie { background: var(--craie); color: var(--nuit); }
+  .t-gris { background: var(--gris); color: var(--nuit); }
+  .t-papier { background: var(--papier); color: var(--nuit); grid-column: 2 / 4; }
+  .nuancier .t-papier { display: none; }
+  .nuancier2 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .nuancier2 .teinte { height: 180px; }
+  .dosage { display: flex; height: 64px; border-radius: 14px; overflow: hidden; margin: 48px 0 12px; border: 1px solid rgba(244,241,236,.1); }
+  .dosage div { display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+
+  /* Typographie */
+  .specimens { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .specimen { background: var(--graphite); border-radius: 28px; padding: 36px; overflow: hidden; }
+  .specimen .aa { font-size: clamp(120px, 15vw, 220px); line-height: .9; margin: 0 0 24px; }
+  .specimen .alpha { color: var(--gris); font-size: 18px; word-break: break-all; margin: 16px 0 0; }
+  .echelle { margin-top: 48px; }
+  .echelle div { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid rgba(244,241,236,.08); }
+  .echelle small { color: var(--gris); font-size: 13px; font-weight: 700; letter-spacing: .06em; }
+
+  /* Formes */
+  .formes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .forme-demo { background: var(--graphite); border-radius: 20px; padding: 22px; text-align: center; }
+  .forme-demo .zone { height: 140px; display: grid; place-items: center; }
+  .forme-demo h3 { font-size: 18px; margin: 12px 0 4px; }
+  .forme-demo p { font-size: 14px; color: var(--gris); margin: 0; }
+  .debord { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .mini { position: relative; aspect-ratio: 16/9; border-radius: 16px; overflow: hidden; background: var(--nuit); border: 1px solid rgba(244,241,236,.12); }
+  .mini .t { position: absolute; left: 7%; top: 12%; z-index: 1; }
+  .mini .t i { display: block; font-style: normal; font-family: var(--titre); font-weight: 800; font-size: 10px; letter-spacing: .2em; color: var(--rouge); }
+  .mini .t b { font-family: var(--titre); font-size: clamp(16px, 2vw, 24px); }
+  .mini .l { position: absolute; left: 7%; height: 8px; border-radius: 4px; background: #3a3a42; z-index: 1; }
+
+  /* Images */
+  .images { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .img-cas { background: var(--graphite); border-radius: 24px; padding: 20px; }
+  .img-cas .vis { border-radius: 14px; height: 240px; display: grid; place-items: center; overflow: hidden; position: relative; }
+  .img-cas h3 { font-size: 19px; margin: 16px 0 4px; }
+  .img-cas p { font-size: 15px; color: var(--gris); margin: 0; }
+  .pastille { position: absolute; left: 14px; top: 14px; background: rgba(20,20,23,.85); color: var(--rouge); border-radius: 999px; padding: 4px 16px; font-family: var(--titre); font-weight: 800; font-size: 18px; }
+
+  /* Diapositive annotée */
+  .diapo { position: relative; aspect-ratio: 16/9; background: var(--nuit); border-radius: 18px; border: 1px solid rgba(244,241,236,.15); overflow: hidden; container-type: inline-size; }
+  .diapo .marge { position: absolute; inset: 11.85% 6.67% 14.8% 6.67%; border: 1.5px dashed rgba(239,66,73,.55); }
+  .diapo .sur { position: absolute; left: 6.67%; top: 11.85%; font-family: var(--titre); font-weight: 800; font-size: 1.3cqi; letter-spacing: .2em; color: var(--rouge); }
+  .diapo .titre { position: absolute; left: 6.67%; top: 15%; font-family: var(--titre); font-weight: 800; font-size: 3.8cqi; }
+  .diapo .bloc { position: absolute; top: 34%; height: 44%; border-radius: 1.6cqi; }
+  .diapo .pied-d { position: absolute; left: 6.67%; bottom: 5.9%; font-size: 1.25cqi; color: var(--gris); }
+  .diapo .wm-d { position: absolute; right: 6.67%; bottom: 4%; height: 7.4%; opacity: .75; }
+  .cote { position: absolute; font-size: 1.2cqi; font-weight: 700; color: var(--rouge); background: var(--nuit); padding: 0 .5cqi; }
+
+  /* Ton */
+  .ton { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .ton div { border-radius: 24px; padding: 32px; }
+  .ton .avant { background: var(--graphite); color: var(--gris); }
+  .ton .apres { background: var(--rouge); color: var(--nuit); }
+  .ton b { font-family: var(--titre); font-weight: 800; display: block; margin-bottom: 12px; font-size: 14px; letter-spacing: .2em; }
+  .ton .apres p { font-family: var(--titre); font-weight: 800; font-size: 32px; line-height: 1.15; }
+
+  @media (max-width: 980px) {
+    .charte { grid-template-columns: 1fr; }
+    .sommaire { position: static; height: auto; z-index: 40; flex-direction: row; overflow-x: auto; padding: 10px var(--marge); background: rgba(20,20,23,.95); border-right: 0; border-bottom: 1px solid rgba(244,241,236,.08); gap: 6px; }
+    .sommaire p { display: none; }
+    .sommaire a { white-space: nowrap; border-left: 0; border-bottom: 2px solid transparent; padding: 6px 10px; }
+    .sommaire a.actif { border-bottom-color: var(--rouge); }
+    .formes { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 700px) {
+    .logos, .specimens, .images, .debord, .ton { grid-template-columns: 1fr; }
+    .nuancier { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 160px 160px; }
+    .t-nuit { grid-row: auto; grid-column: span 2; }
+    .nuancier2 { grid-template-columns: 1fr; }
+    .echelle div { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap" style="max-width:none;">
+    <a class="marque" href="../"><img src="../assets/img/filigrane-personnage-blanc.png" alt=""><span>MiProd</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="../">Accueil</a>
+      <a href="../formations/">Formations</a>
+      <a href="./" aria-current="page">Charte graphique</a>
+      <a class="ext" href="https://planning.miprod.bastien-enjolras.org/">Planning</a>
+      <a class="ext" href="https://auth.minitel.dev/">Nos photos</a>
+    </nav>
+  </div>
+</header>
+
+<div class="charte">
+  <nav class="sommaire" aria-label="Sommaire de la charte">
+    <p>CHARTE</p>
+    <a href="#principes">Principes</a>
+    <a href="#filigrane">Filigrane</a>
+    <a href="#couleurs">Couleurs</a>
+    <a href="#typographie">Typographie</a>
+    <a href="#formes">Formes</a>
+    <a href="#images">Images</a>
+    <a href="#mise-en-page">Mise en page</a>
+    <a href="#ton">Ton</a>
+    <a href="#telecharger">Télécharger</a>
+  </nav>
+
+  <main class="contenu">
+
+    <!-- Principes -->
+    <section class="chap ouverture" id="principes">
+      <div class="forme disque" style="width:620px; height:620px; right:-200px; top:-220px;"></div>
+      <div class="forme anneau" style="width:420px; height:420px; right:120px; bottom:-260px;"></div>
+      <div class="forme point sans-mobile" style="width:30px; height:30px; right:6%; top:58%;"></div>
+      <div class="wrap">
+        <p class="eyebrow monte">Club photo MiProd</p>
+        <h1 class="monte d1">Charte<br>graphique</h1>
+        <p class="intro-chap monte d2" style="margin-bottom:0;">Un style sobre et sombre, un seul accent rouge, des formes tirées de l’objectif. Les photos du club passent toujours en premier.</p>
+        <div class="principes monte d3">
+          <div><h3>Sobre</h3><p>Fond nuit, texte craie, un seul accent : le rouge.</p></div>
+          <div><h3>Concis</h3><p>Une idée par page, des phrases de moins de dix mots.</p></div>
+          <div><h3>Les photos d’abord</h3><p>Les images du club sont le contenu ; la mise en page s’efface.</p></div>
+          <div><h3>Géométrique</h3><p>Anneaux, disques et triangles en fond, comme un objectif.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filigrane -->
+    <section class="chap" id="filigrane">
+      <div class="forme anneau fin" style="width:500px; height:500px; right:-220px; top:-180px;"></div>
+      <div class="wrap">
+        <span class="num">01</span>
+        <h2>Le filigrane</h2>
+        <p class="intro-chap">Le personnage photographe et le nom MiProd forment notre seul logo. Il existe en deux versions, selon le fond.</p>
+        <div class="logos">
+          <div class="logo-box sombre"><img src="../assets/img/filigrane-blanc.png" alt="Filigrane MiProd blanc"><small>BLANC · FONDS SOMBRES ET PHOTOS</small></div>
+          <div class="logo-box clair"><img src="../assets/img/filigrane-sombre.png" alt="Filigrane MiProd sombre"><small>SOMBRE · FONDS CLAIRS ET IMPRESSION</small></div>
+        </div>
+
+        <h3 style="margin-top:64px;">Le personnage seul</h3>
+        <p class="muted" style="max-width:52ch;">Quand le nom MiProd est déjà écrit à côté (en-tête du site, signature, profil), on utilise le personnage sans son nom, pour ne pas l’écrire deux fois. Même règles de couleur : blanc sur fond sombre, sombre sur fond clair.</p>
+        <div class="logos" style="margin-top:24px;">
+          <div class="logo-box sombre"><div class="duo"><img src="../assets/img/filigrane-personnage-blanc.png" alt="Personnage MiProd blanc, sans le nom"><span>MiProd</span></div><small>PERSONNAGE + NOM ÉCRIT À CÔTÉ</small></div>
+          <div class="logo-box clair"><div class="duo"><img src="../assets/img/filigrane-personnage-sombre.png" alt="Personnage MiProd sombre, sans le nom"><span style="color:var(--nuit);">MiProd</span></div><small>VERSION SOMBRE</small></div>
+        </div>
+        <div class="regles">
+          <div class="regle oui"><div class="vis"><div class="forme anneau" style="width:130px;height:130px;"></div><img src="../assets/img/filigrane-blanc.png" alt="" style="height:96px; position:relative;"></div><h3>En grand sur la couverture</h3><p>Au moins 70 % de la hauteur, dans un anneau rouge.</p></div>
+          <div class="regle oui"><div class="vis" style="place-items:end;"><img src="../assets/img/filigrane-blanc.png" alt="" style="height:44px; opacity:.75; margin:0 14px 12px 0;"></div><h3>Petit en pied de page</h3><p>En bas à droite sur les autres pages. Opacité libre, mais toujours au-dessus de 50 %.</p></div>
+          <div class="regle non"><div class="vis"><img src="../assets/img/filigrane-blanc.png" alt="" style="transform:scaleX(1.6);"></div><h3>Ne pas déformer</h3><p>Toujours garder ses proportions.</p></div>
+          <div class="regle non"><div class="vis"><img src="../assets/img/filigrane-blanc.png" alt="" style="filter:sepia(1) saturate(6) hue-rotate(160deg);"></div><h3>Ne pas recolorer</h3><p>Blanc ou sombre, rien d’autre.</p></div>
+          <div class="regle non"><div class="vis"><img src="../assets/img/filigrane-blanc.png" alt="" style="border:3px solid var(--craie); padding:8px; border-radius:6px;"></div><h3>Pas de cadre</h3><p>Le filigrane respire, sans contour ajouté.</p></div>
+          <div class="regle non"><div class="vis" style="background:url(../assets/img/contrejour_soiree.jpg) center/cover;"><img src="../assets/img/filigrane-blanc.png" alt=""></div><h3>Pas sur une zone chargée</h3><p>Sur une photo, choisir une zone calme ou sombre.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Couleurs -->
+    <section class="chap" id="couleurs">
+      <div class="forme disque" style="width:480px; height:480px; left:-240px; bottom:-200px;"></div>
+      <div class="wrap">
+        <span class="num">02</span>
+        <h2>Les couleurs</h2>
+        <p class="intro-chap">Six teintes, un seul accent. Cliquez sur une couleur pour copier son code.</p>
+        <div class="nuancier">
+          <button class="teinte t-nuit" data-hex="#141417"><span class="copie">COPIER</span><b>Nuit</b><span>#141417 · RVB 20 20 23</span><span>Fond principal</span></button>
+          <button class="teinte t-graphite" data-hex="#202026"><span class="copie">COPIER</span><b>Graphite</b><span>#202026 · RVB 32 32 38</span><span>Fond secondaire, cartes</span></button>
+          <button class="teinte t-rouge" data-hex="#EF4249"><span class="copie">COPIER</span><b>Rouge</b><span>#EF4249 · RVB 239 66 73</span><span>Accent unique</span></button>
+          <button class="teinte t-craie" data-hex="#F4F1EC"><span class="copie">COPIER</span><b>Craie</b><span>#F4F1EC · RVB 244 241 236</span><span>Titres et texte</span></button>
+          <button class="teinte t-gris" data-hex="#A9A7A3"><span class="copie">COPIER</span><b>Gris</b><span>#A9A7A3 · RVB 169 167 163</span><span>Texte secondaire</span></button>
+        </div>
+        <div class="nuancier2">
+          <button class="teinte t-papier" data-hex="#ECE8E1" style="grid-column:auto;"><span class="copie">COPIER</span><b>Papier</b><span>#ECE8E1 · RVB 236 232 225</span><span>Plaque claire derrière les images noires</span></button>
+        </div>
+        <div class="dosage" aria-label="Proportions conseillées des couleurs">
+          <div style="flex:60; background:var(--nuit);">Nuit 60 %</div>
+          <div style="flex:20; background:var(--graphite);">Graphite 20 %</div>
+          <div style="flex:10; background:var(--craie); color:var(--nuit);">Craie 10 %</div>
+          <div style="flex:5; background:var(--gris); color:var(--nuit);">5 %</div>
+          <div style="flex:5; background:var(--rouge); color:var(--nuit);">5 %</div>
+        </div>
+        <p class="muted" style="font-size:15px;">Le rouge reste rare : un mot, un chiffre, une forme. Une seule page par présentation peut être entièrement rouge, pour le conseil à retenir ; son texte passe alors en nuit.</p>
+      </div>
+    </section>
+
+    <!-- Typographie -->
+    <section class="chap" id="typographie">
+      <div class="forme anneau" style="width:600px; height:600px; right:-300px; top:-120px;"></div>
+      <div class="wrap">
+        <span class="num">03</span>
+        <h2>La typographie</h2>
+        <p class="intro-chap">Deux polices de la même famille, gratuites sur Google Fonts. Sans elles, Arial prend le relais.</p>
+        <div class="specimens">
+          <div class="specimen">
+            <p class="aa" style="font-family:var(--titre); font-weight:800;">Aa</p>
+            <h3 style="margin:0;">Nunito ExtraBold</h3>
+            <p class="muted" style="margin:4px 0 0;">Titres, chiffres, surtitres</p>
+            <p class="alpha" style="font-family:var(--titre); font-weight:800;">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</p>
+          </div>
+          <div class="specimen">
+            <p class="aa" style="font-family:var(--texte); font-weight:400;">Aa</p>
+            <h3 style="margin:0; font-family:var(--texte); font-weight:700;">Nunito Sans</h3>
+            <p class="muted" style="margin:4px 0 0;">Texte courant, légendes</p>
+            <p class="alpha">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</p>
+          </div>
+        </div>
+        <div class="echelle">
+          <div><small>COUVERTURE · 120 PX</small><span style="font-family:var(--titre); font-weight:800; font-size:clamp(40px,6vw,72px); line-height:1;">Bien démarrer</span></div>
+          <div><small>TITRE · 72 PX</small><span style="font-family:var(--titre); font-weight:800; font-size:clamp(30px,4vw,48px); line-height:1.1;">Le triangle d’exposition</span></div>
+          <div><small>CHIFFRE · 44 PX</small><span style="font-family:var(--titre); font-weight:800; font-size:clamp(24px,3vw,32px); color:var(--rouge);">f/1.8</span></div>
+          <div><small>SURTITRE · 24 PX</small><span class="eyebrow" style="margin:0;">02 · Exposition</span></div>
+          <div><small>TEXTE · 32 PX</small><span style="font-size:22px;">Lumière et flou du fond.</span></div>
+          <div><small>LÉGENDE · 24 PX</small><span class="muted" style="font-size:16px;">02 · Le triangle d’exposition</span></div>
+        </div>
+        <p class="muted" style="font-size:15px; margin-top:24px;">Tailles données pour une diapositive de 1920 × 1080. Rien en dessous de 24 px. Ponctuation française : apostrophe ’, guillemets « », espace avant : ; ? !</p>
+      </div>
+    </section>
+
+    <!-- Formes -->
+    <section class="chap" id="formes">
+      <div class="wrap">
+        <span class="num">04</span>
+        <h2>Les formes</h2>
+        <p class="intro-chap">Cinq formes simples, tirées de l’objectif et du triangle d’exposition. Une à trois par page.</p>
+        <div class="formes">
+          <div class="forme-demo"><div class="zone"><div style="width:110px;height:110px;border-radius:50%;border:5px solid var(--rouge);"></div></div><h3>Anneau</h3><p>L’objectif, la bague</p></div>
+          <div class="forme-demo"><div class="zone"><div style="width:110px;height:110px;border-radius:50%;background:var(--nuit);"></div></div><h3>Disque</h3><p>Le diaphragme</p></div>
+          <div class="forme-demo"><div class="zone"><div style="width:36px;height:36px;border-radius:50%;background:var(--rouge);"></div></div><h3>Point</h3><p>Ponctuation d’un coin</p></div>
+          <div class="forme-demo"><div class="zone"><svg width="120" height="104" viewBox="0 0 120 104" aria-hidden="true"><polygon points="60,5 115,99 5,99" fill="none" stroke="#EF4249" stroke-width="5"/></svg></div><h3>Triangle</h3><p>Le triangle d’exposition</p></div>
+          <div class="forme-demo"><div class="zone"><div style="width:120px;height:100px;border-radius:22px;background:var(--papier);"></div></div><h3>Plaque</h3><p>Derrière une image noire</p></div>
+        </div>
+        <div class="debord">
+          <div>
+            <div class="mini">
+              <div style="position:absolute; width:58%; aspect-ratio:1; border-radius:50%; background:var(--graphite); right:-18%; top:-40%;"></div>
+              <div style="position:absolute; width:30%; aspect-ratio:1; border-radius:50%; border:2px solid var(--rouge); left:-12%; bottom:-30%;"></div>
+              <div class="t"><i>02 · EXPOSITION</i><b>Vitesse d’obturation</b></div>
+              <div class="l" style="top:52%; width:40%;"></div><div class="l" style="top:62%; width:32%;"></div>
+            </div>
+            <p style="margin-top:14px;"><strong>Oui :</strong> <span class="muted">grandes, en arrière-plan, coupées par les bords. Le texte passe devant.</span></p>
+          </div>
+          <div>
+            <div class="mini">
+              <div style="position:absolute; width:12%; aspect-ratio:1; border-radius:50%; border:2px solid var(--rouge); left:30%; top:30%; z-index:2;"></div>
+              <div style="position:absolute; width:8%; aspect-ratio:1; border-radius:50%; background:var(--rouge); left:46%; top:55%; z-index:2;"></div>
+              <svg style="position:absolute; left:62%; top:20%; width:14%; z-index:2;" viewBox="0 0 120 104" aria-hidden="true"><polygon points="60,5 115,99 5,99" fill="#3a8fd9"/></svg>
+              <div class="t"><i>02 · EXPOSITION</i><b>Vitesse d’obturation</b></div>
+              <div class="l" style="top:52%; width:40%;"></div><div class="l" style="top:62%; width:32%;"></div>
+            </div>
+            <p style="margin-top:14px;"><strong class="rouge-txt">Non :</strong> <span class="muted">petites formes éparpillées, posées sur le texte, ou d’une autre couleur.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Images -->
+    <section class="chap" id="images">
+      <div class="forme disque" style="width:520px; height:520px; right:-260px; bottom:-160px;"></div>
+      <div class="wrap">
+        <span class="num">05</span>
+        <h2>Les images</h2>
+        <p class="intro-chap">Les photos des membres sont le cœur de nos supports. Elles doivent toujours se détacher du fond.</p>
+        <div class="images">
+          <div class="img-cas"><div class="vis" style="background:url(../assets/img/ouv_f18.jpg) center 40%/cover;"><span class="pastille">f/1.8</span></div><h3>Photo recadrée, coins arrondis</h3><p>Elle remplit son cadre (coins de 16 px). Une pastille nuit et rouge peut indiquer le réglage.</p></div>
+          <div class="img-cas"><div class="vis" style="background:var(--papier);"><img src="../assets/img/molette.png" alt="Molette de modes posée sur une plaque claire" style="height:80%; width:auto;"></div><h3>Image noire sur plaque claire</h3><p>Schémas, boîtiers et molettes sans fond : toujours sur une plaque papier.</p></div>
+          <div class="img-cas"><div class="vis" style="background:var(--nuit); border:1px solid rgba(244,241,236,.1);"><img src="../assets/img/molette.png" alt="Molette de modes illisible sur fond sombre" style="height:80%; width:auto;"><span class="pastille" style="left:auto; right:14px;">✕</span></div><h3>À éviter : noir sur noir</h3><p>Sans plaque, l’image disparaît dans le fond nuit.</p></div>
+          <div class="img-cas"><div class="vis" style="background:linear-gradient(90deg, rgba(20,20,23,.92), rgba(20,20,23,0) 70%), url(../assets/img/contrejour_soiree.jpg) center/cover; place-items:center start; padding-left:22px;"><b style="font-family:var(--titre); font-size:24px; max-width:60%;">Le texte reste lisible</b></div><h3>Photo plein cadre</h3><p>Un dégradé nuit du côté du texte garantit la lecture.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mise en page -->
+    <section class="chap" id="mise-en-page">
+      <div class="forme anneau fin" style="width:520px; height:520px; left:-260px; top:-200px;"></div>
+      <div class="wrap">
+        <span class="num">06</span>
+        <h2>La mise en page</h2>
+        <p class="intro-chap">Une diapositive de 1920 × 1080, toujours construite de la même façon.</p>
+        <div class="diapo" role="img" aria-label="Schéma d’une diapositive : marges de 128 pixels, surtitre et titre en haut à gauche, contenu au centre, rubrique et filigrane en pied de page">
+          <div style="position:absolute; width:34%; aspect-ratio:1; border-radius:50%; background:var(--graphite); right:-9%; top:-28%;"></div>
+          <div class="marge"></div>
+          <span class="sur">02 · EXPOSITION</span>
+          <span class="titre">Vitesse d’obturation</span>
+          <div class="bloc" style="left:6.67%; width:40%; background:var(--graphite); border-top:.4cqi solid var(--rouge);"></div>
+          <div class="bloc" style="left:52%; width:41.3%; background:var(--papier);"></div>
+          <span class="pied-d">02 · Le triangle d’exposition</span>
+          <img class="wm-d" src="../assets/img/filigrane-blanc.png" alt="">
+          <span class="cote" style="left:1.2%; top:50%;">128</span>
+          <span class="cote" style="right:1.2%; top:50%;">128</span>
+          <span class="cote" style="left:50%; top:4.5%;">128</span>
+          <span class="cote" style="left:50%; bottom:5%;">160</span>
+        </div>
+        <div class="cartes" style="margin-top:32px;">
+          <div class="carte"><span class="num">EN HAUT</span><p>Surtitre rouge en capitales (« 02 · EXPOSITION ») puis titre en craie.</p></div>
+          <div class="carte"><span class="num">AU CENTRE</span><p>Cartes graphite à liseré rouge, ou image + liste à deux colonnes.</p></div>
+          <div class="carte"><span class="num">EN BAS</span><p>Rubrique en gris à gauche, filigrane à droite.</p></div>
+        </div>
+        <div class="btns" style="margin-top:32px; align-items:center;">
+          <a class="btn" href="MiProd-modele-diapositives.pptx" download>Télécharger le modèle (PPTX)</a>
+          <span class="muted">7 mises en page prêtes (couverture, intercalaire, titre seul, texte, photo, fond clair, fin) et une boîte de formes à copier. Les formes se déplacent librement.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ton -->
+    <section class="chap" id="ton">
+      <div class="wrap">
+        <span class="num">07</span>
+        <h2>Le ton</h2>
+        <p class="intro-chap">Court, direct, concret. On parle aux membres comme à un ami qui débute.</p>
+        <div class="ton">
+          <div class="avant"><b>À ÉVITER</b><p>Il est conseillé, dans la mesure du possible, de privilégier une vitesse d’obturation suffisamment rapide afin de limiter les risques de flou.</p></div>
+          <div class="apres"><b>À ÉCRIRE</b><p>À main levée : jamais sous 1/80 s.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Téléchargements -->
+    <section class="chap" id="telecharger" style="border-bottom:0;">
+      <div class="forme disque" style="width:560px; height:560px; right:-200px; bottom:-280px;"></div>
+      <div class="wrap">
+        <span class="num">08</span>
+        <h2>Télécharger</h2>
+        <p class="intro-chap">Les fichiers à utiliser pour vos supports. Le modèle PowerPoint applique déjà toute la charte.</p>
+        <div class="btns">
+          <a class="btn" href="MiProd-modele-diapositives.pptx" download>Modèle de diapositives (PPTX)</a>
+          <a class="btn contour" href="../assets/img/filigrane-blanc.png" download>Filigrane blanc (PNG)</a>
+          <a class="btn contour" href="../assets/img/filigrane-sombre.png" download>Filigrane sombre (PNG)</a>
+          <a class="btn contour" href="../assets/img/filigrane-personnage-blanc.png" download>Personnage seul, blanc (PNG)</a>
+          <a class="btn contour" href="../assets/img/filigrane-personnage-sombre.png" download>Personnage seul, sombre (PNG)</a>
+          <a class="btn contour" href="https://fonts.google.com/specimen/Nunito">Police Nunito ↗</a>
+          <a class="btn contour" href="https://fonts.google.com/specimen/Nunito+Sans">Police Nunito Sans ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="pied">
+  <div class="wrap" style="max-width:none;">
+    <img src="../assets/img/filigrane-blanc.png" alt="Filigrane MiProd">
+    <nav aria-label="Liens du pied de page">
+      <a href="../">Accueil</a>
+      <a href="../formations/">Formations</a>
+      <a href="https://planning.miprod.bastien-enjolras.org/">Planning</a>
+      <a href="https://auth.minitel.dev/">Nos photos</a>
+    </nav>
+    <span>MiProd · Club photo</span>
+  </div>
+</footer>
+
+<script>
+  // Copier le code d'une couleur
+  document.querySelectorAll('.teinte').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var hex = b.dataset.hex, label = b.querySelector('.copie');
+      (navigator.clipboard ? navigator.clipboard.writeText(hex) : Promise.reject()).then(function () {
+        label.textContent = 'COPIÉ ' + hex; b.classList.add('ok');
+        setTimeout(function () { label.textContent = 'COPIER'; b.classList.remove('ok'); }, 1400);
+      }).catch(function () { label.textContent = hex; });
+    });
+  });
+  // Surligner la rubrique visible dans le sommaire
+  var liens = document.querySelectorAll('.sommaire a');
+  var obs = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (e) {
+      if (e.isIntersecting) liens.forEach(function (a) { a.classList.toggle('actif', a.getAttribute('href') === '#' + e.target.id); });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('.chap').forEach(function (s) { obs.observe(s); });
+</script>
+</body>
+</html>

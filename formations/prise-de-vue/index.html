@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bien démarrer la prise de vue · Formations · MiProd</title>
+<meta name="description" content="La formation prise de vue du club MiProd : objectif, triangle d’exposition, modes, mise au point, cadrage et lumière.">
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Nunito+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<style>
+  .lecture { max-width: 860px; }
+  .tete { padding-bottom: 56px; }
+  .tete h1 { font-size: clamp(44px, 7vw, 88px); }
+  .chapitres { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
+  .chapitres a { text-decoration: none; font-weight: 700; font-size: 15px; padding: 8px 16px; border-radius: 999px; background: var(--graphite); color: var(--craie); border: 1px solid rgba(244,241,236,.1); }
+  .chapitres a:hover { border-color: var(--rouge); }
+  .chapitres a b { color: var(--rouge); margin-right: 6px; }
+  .notion { scroll-margin-top: 80px; }
+  .notion h2 { display: flex; gap: 18px; align-items: baseline; }
+  .notion h2 .n { font-size: .5em; color: var(--rouge); }
+  .notion h3 { margin-top: 40px; }
+  .notion p, .notion li { color: #dedbd6; }
+  .notion strong { color: var(--craie); }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .taches { list-style: none; padding: 0; display: grid; gap: 12px; }
+  .taches label { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; background: var(--graphite); padding: 16px 18px; border-radius: 14px; }
+  .taches input { accent-color: var(--rouge); width: 20px; height: 20px; margin-top: 4px; flex: none; }
+  .taches input:checked + span { color: var(--gris); text-decoration: line-through; }
+  .quiz { display: grid; gap: 10px; }
+  .quiz details { background: var(--nuit); border-radius: 14px; border: 1px solid rgba(244,241,236,.1); }
+  .quiz summary { cursor: pointer; padding: 16px 20px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .quiz summary::-webkit-details-marker { display: none; }
+  .quiz summary::after { content: "+"; color: var(--rouge); font-family: var(--titre); font-weight: 800; font-size: 22px; line-height: 1; }
+  .quiz details[open] summary::after { content: "–"; }
+  .quiz details p { padding: 0 20px 16px; margin: 0; color: var(--rouge); font-weight: 700; }
+  .telecharge { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+  @media (max-width: 640px) { .deux { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap">
+    <a class="marque" href="../../"><img src="../../assets/img/filigrane-personnage-blanc.png" alt=""><span>MiProd</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="../../">Accueil</a>
+      <a href="../" aria-current="page">Formations</a>
+      <a href="../../charte/">Charte graphique</a>
+      <a class="ext" href="https://planning.miprod.bastien-enjolras.org/">Planning</a>
+      <a class="ext" href="https://auth.minitel.dev/">Nos photos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="section haut tete">
+    <div class="forme disque" style="width:600px; height:600px; right:-220px; top:-240px;"></div>
+    <div class="forme anneau fin" style="width:340px; height:340px; right:180px; top:-120px;"></div>
+    <div class="forme point sans-mobile" style="width:30px; height:30px; right:12%; top:62%;"></div>
+    <div class="wrap">
+      <p class="eyebrow monte"><a href="../" style="text-decoration:none;">Formations</a> · Prise de vue</p>
+      <h1 class="monte d1">Bien démarrer<br>la prise de vue</h1>
+      <p class="lead monte d2">Six notions pour quitter le mode Auto. Lisez cette page appareil en main et essayez chaque réglage au fur et à mesure. Les boutons montrés sont ceux du Sony A6400, mais les principes valent pour tous les appareils.</p>
+      <div class="btns monte d2">
+        <!-- Déposer le diaporama exporté dans ce dossier sous ce nom -->
+        <a class="btn" href="MiProd-formation-prise-de-vue.pptx" download>Télécharger le diaporama (PPTX)</a>
+        <a class="btn contour" href="#retenir">Exercice et quiz</a>
+      </div>
+      <nav class="chapitres monte d3" aria-label="Les six notions">
+        <a href="#objectif"><b>1</b>L’objectif</a>
+        <a href="#exposition"><b>2</b>Le triangle d’exposition</a>
+        <a href="#modes"><b>3</b>Les modes</a>
+        <a href="#mise-au-point"><b>4</b>La mise au point</a>
+        <a href="#cadrage"><b>5</b>Le cadrage</a>
+        <a href="#lumiere"><b>6</b>La lumière</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 1. Objectif -->
+  <section class="section alt notion" id="objectif">
+    <div class="forme anneau" style="width:460px; height:460px; right:-230px; top:-140px;"></div>
+    <div class="wrap lecture">
+      <p class="eyebrow">01 · L’objectif</p>
+      <h2>Lire son objectif</h2>
+      <p>Tout ce qu’il faut savoir sur un objectif est écrit dessus, sur la bague avant ou sur le fût. Exemple : 70-300 mm, 1:2.8, IS, ⌀ 77 mm.</p>
+      <figure><div class="plaque" style="max-width:420px; margin:0 auto; border-radius:50%; padding:24px;"><img src="../../assets/img/objectif.png" alt="Objectif vu de face avec ses inscriptions : focale, ouverture, diamètre de filtre"></div></figure>
+      <div class="defile">
+        <table class="tableau">
+          <thead><tr><th>Inscription</th><th>Exemple</th><th>Ce que ça veut dire</th></tr></thead>
+          <tbody>
+            <tr><td>Focale</td><td>18-135 mm, 50 mm</td><td>Le « zoom ». Deux chiffres = zoom, un seul = focale fixe.</td></tr>
+            <tr><td>Ouverture max.</td><td>1:1.8, f/3.5-5.6</td><td>La lumière que l’objectif peut laisser entrer. Petit chiffre = très lumineux.</td></tr>
+            <tr><td>Stabilisation</td><td>OSS, IS, VR</td><td>Réduit le flou dû aux tremblements (Sony, Canon, Nikon).</td></tr>
+            <tr><td>Monture</td><td>E, EF / RF, F / Z</td><td>Doit correspondre au boîtier, sinon l’objectif ne se fixe pas.</td></tr>
+            <tr><td>Filtre</td><td>⌀ 55 mm</td><td>Taille du filtre ou du pare-soleil. Souvent au dos du bouchon.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Focale et usage.</strong> Moins de 35 mm : grand-angle, pour les paysages, les intérieurs, les groupes. De 50 à 85 mm : portrait. Plus de 100 mm : téléobjectif, pour les sujets lointains et le sport.</p>
+      <p><strong>Pourquoi f/3.5-5.6 sur un zoom ?</strong> L’ouverture maximale baisse quand on zoome : f/3.5 au plus large, f/5.6 au plus serré.</p>
+      <div class="encadre"><strong>Le facteur de recadrage.</strong> L’A6400 a un capteur APS-C, plus petit qu’un plein format : l’image est recadrée. Multipliez la focale par 1,5 (1,6 chez Canon). Un 50 mm cadre comme un 75 mm environ.</div>
+    </div>
+  </section>
+
+  <!-- 2. Exposition -->
+  <section class="section notion" id="exposition">
+    <div class="forme disque" style="width:560px; height:560px; left:-300px; top:30%;"></div>
+    <svg class="forme" width="520" height="450" viewBox="0 0 520 450" style="right:-160px; top:-120px;" aria-hidden="true"><polygon points="260,6 514,444 6,444" fill="none" stroke="#EF4249" stroke-width="4"/></svg>
+    <div class="wrap lecture">
+      <p class="eyebrow">02 · Exposition</p>
+      <h2>Le triangle d’exposition</h2>
+      <p>Trois réglages décident de la luminosité d’une photo : l’ouverture, la vitesse et les ISO. Chacun a aussi un effet sur l’image. Si vous en changez un, compensez avec un autre.</p>
+      <figure><div class="plaque" style="max-width:520px; margin:0 auto;"><img src="../../assets/img/triangle_exposition.png" alt="Schéma du triangle d’exposition : ouverture du diaphragme, vitesse d’obturation et sensibilité ISO"></div></figure>
+      <div class="defile">
+        <table class="tableau">
+          <thead><tr><th>Réglage</th><th>Plus de lumière</th><th>Effet secondaire</th></tr></thead>
+          <tbody>
+            <tr><td>Ouverture (f/)</td><td>Petit chiffre : f/1.8</td><td>Fond flou</td></tr>
+            <tr><td>Vitesse (s)</td><td>Vitesse lente : 1/30 s</td><td>Flou de mouvement</td></tr>
+            <tr><td>ISO</td><td>Valeur haute : ISO 6400</td><td>Bruit (grain)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Ouverture</h3>
+      <p>C’est la taille du trou qui laisse passer la lumière. <strong>Petit chiffre = grande ouverture.</strong> À f/1.8, beaucoup de lumière et un fond très flou : idéal pour un portrait ou une fleur. À f/11, tout est net du premier plan à l’horizon : idéal pour un paysage (f/8 à f/11).</p>
+      <figure>
+        <div class="deux">
+          <div style="position:relative;"><img src="../../assets/img/ouv_f18.jpg" alt="Camélia net devant un fond très flou, à f/1.8"><span class="pastille" style="position:absolute; left:14px; top:14px; background:rgba(20,20,23,.85); color:var(--rouge); border-radius:999px; padding:4px 16px; font-family:var(--titre); font-weight:800;">f/1.8</span></div>
+          <div style="position:relative;"><img src="../../assets/img/ouv_f11.jpg" alt="Montagne enneigée nette de bout en bout, à f/11"><span style="position:absolute; left:14px; top:14px; background:rgba(20,20,23,.85); color:var(--rouge); border-radius:999px; padding:4px 16px; font-family:var(--titre); font-weight:800;">f/11</span></div>
+        </div>
+        <figcaption>Photos de membres du club.</figcaption>
+      </figure>
+
+      <h3>Vitesse d’obturation</h3>
+      <p>C’est le temps pendant lequel le capteur reçoit la lumière. Au 1/1000 s, le mouvement est figé. À 30 s, tout ce qui bouge laisse une traînée. Ce flou peut être voulu, comme pour cette descente aux flambeaux : la pose longue dessine les torches en lignes de lumière. Une pose longue se fait toujours sur trépied.</p>
+      <figure>
+        <div class="deux">
+          <div style="position:relative;"><img src="../../assets/img/vit_1000.jpg" alt="Chien figé en plein saut, au 1/1000 s"><span style="position:absolute; left:14px; top:14px; background:rgba(20,20,23,.85); color:var(--rouge); border-radius:999px; padding:4px 16px; font-family:var(--titre); font-weight:800;">1/1000 s</span></div>
+          <div style="position:relative;"><img src="../../assets/img/vit_30s.jpg" alt="Descente aux flambeaux de nuit, traînées lumineuses rouges, pose de 30 s"><span style="position:absolute; left:14px; top:14px; background:rgba(20,20,23,.85); color:var(--rouge); border-radius:999px; padding:4px 16px; font-family:var(--titre); font-weight:800;">30 s</span></div>
+        </div>
+        <figcaption>Photos de membres du club.</figcaption>
+      </figure>
+      <div class="encadre"><strong>À retenir : pour photographier des personnes à main levée, ne descendez pas sous 1/80 s.</strong> En dessous, le tremblement des mains rend la photo floue.</div>
+
+      <h3>Sensibilité ISO</h3>
+      <p>Monter les ISO éclaircit l’image mais ajoute du bruit, un grain visible surtout dans les zones sombres et le ciel. À ISO 800, l’image reste propre ; à ISO 8000, le grain se voit nettement. <strong>Montez les ISO en dernier</strong>, quand l’ouverture et la vitesse ne suffisent plus.</p>
+      <figure><img src="../../assets/img/iso_comparaison.jpg" alt="Même paysage à ISO 800, 2000, 3200 et 8000 : le grain augmente"><figcaption>Image : CanonCameraGeek.com</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 3. Modes -->
+  <section class="section alt notion" id="modes">
+    <div class="forme disque" style="width:520px; height:520px; right:-240px; bottom:-200px;"></div>
+    <div class="wrap lecture">
+      <p class="eyebrow">03 · Les modes</p>
+      <h2>Les modes M, A, S, P</h2>
+      <p>La molette des modes décide qui règle quoi : vous ou l’appareil. A et S chez Sony et Nikon, Av et Tv chez Canon.</p>
+      <figure><div class="plaque" style="max-width:420px; margin:0 auto; border-radius:50%; aspect-ratio:1; display:grid; place-items:center;"><img src="../../assets/img/molette.png" alt="Molette de modes avec les positions AUTO, M, S, A, P" style="width:86%;"></div></figure>
+      <div class="defile">
+        <table class="tableau">
+          <thead><tr><th>Mode</th><th>Vous réglez</th><th>L’appareil règle</th></tr></thead>
+          <tbody>
+            <tr><td>M · Manuel</td><td>Ouverture, vitesse et ISO</td><td>Rien : il indique seulement si la photo sera trop claire ou trop sombre</td></tr>
+            <tr><td>A · Av</td><td>L’ouverture</td><td>La vitesse</td></tr>
+            <tr><td>S · Tv</td><td>La vitesse</td><td>L’ouverture</td></tr>
+            <tr><td>P · Programme</td><td>Vous ajustez sa proposition</td><td>Ouverture et vitesse</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="encadre"><strong>Le conseil : commencez en M.</strong> En manuel, vous réglez les trois paramètres en suivant l’indicateur d’exposition du viseur : c’est là qu’on comprend vraiment le triangle. Une fois à l’aise, passez en A pour choisir le flou du fond, ou en S pour figer un mouvement.</div>
+      <p><strong>La balance des blancs reste en Auto (AWB).</strong> Elle corrige la couleur de la lumière (bougie, soleil, néon). L’automatique s’en sort très bien ; en RAW, elle se corrige facilement après coup.</p>
+    </div>
+  </section>
+
+  <!-- 4. Mise au point -->
+  <section class="section notion" id="mise-au-point">
+    <div class="forme anneau fin" style="width:500px; height:500px; left:-260px; top:-160px;"></div>
+    <div class="wrap lecture">
+      <p class="eyebrow">04 · Mise au point</p>
+      <h2>La mise au point</h2>
+      <p>Une mise au point ratée est la première cause de photos ratées. Deux choix comptent : le mode (le sujet bouge-t-il ?) et la zone (où l’appareil fait-il le point ?).</p>
+      <div class="cartes" style="margin:28px 0;">
+        <div class="carte"><span class="num">AF-S · PONCTUEL</span><h3>Sujet immobile</h3><p>La mise au point se verrouille quand vous enfoncez le déclencheur à mi-course.</p></div>
+        <div class="carte"><span class="num">AF-C · CONTINU</span><h3>Sujet qui bouge</h3><p>L’appareil suit le sujet tant que le déclencheur reste à mi-course.</p></div>
+      </div>
+      <p>Sur l’A6400, le mode se règle avec le bouton AF/MF, en haut à droite au dos du boîtier, juste au-dessus du bouton Fn.</p>
+      <figure><img src="../../assets/img/a6400_bouton_af_mf.jpg" alt="Dos du Sony A6400, le bouton AF/MF entouré en rouge"></figure>
+      <h3>Les zones de mise au point</h3>
+      <div class="defile">
+        <table class="tableau">
+          <thead><tr><th>Zone (A6400)</th><th>Fonctionnement</th></tr></thead>
+          <tbody>
+            <tr><td>Large</td><td>L’appareil choisit seul où faire le point.</td></tr>
+            <tr><td>Zone</td><td>Vous choisissez un secteur de l’image.</td></tr>
+            <tr><td>Centre</td><td>Le point se fait au centre de l’image.</td></tr>
+            <tr><td>Spot flexible</td><td>Vous placez un petit point où vous voulez.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="encadre"><strong>Pour débuter : Centre ou Spot flexible, placé sur l’œil</strong> pour un portrait. En mode Large, l’appareil fait souvent le point sur l’élément le plus proche, pas forcément sur votre sujet.</div>
+    </div>
+  </section>
+
+  <!-- 5. Cadrage -->
+  <section class="section alt notion" id="cadrage">
+    <div class="forme disque" style="width:480px; height:480px; right:-200px; top:-180px;"></div>
+    <div class="wrap lecture">
+      <p class="eyebrow">05 · Cadrage</p>
+      <h2>La règle des tiers</h2>
+      <p>Divisez l’image en neuf cases égales avec deux lignes horizontales et deux verticales. Placez le sujet sur une ligne ou à une intersection plutôt qu’au centre : la photo devient plus vivante. Portrait : les yeux sur la ligne du haut. Paysage : l’horizon sur une ligne, jamais au milieu.</p>
+      <figure><img src="../../assets/img/regle_des_tiers.jpg" alt="Même photo sans puis avec la règle des tiers"><figcaption>À gauche sans la règle des tiers, à droite avec.</figcaption></figure>
+      <h3>Afficher la grille sur l’A6400</h3>
+      <ol>
+        <li>Appuyez sur <strong>MENU</strong>.</li>
+        <li>Allez dans <strong>Réglages de prise de vue</strong>.</li>
+        <li>Choisissez <strong>Quadrillage</strong>, puis <strong>Règle des tiers</strong>.</li>
+      </ol>
+      <p>La grille s’affiche à l’écran et dans le viseur, mais n’apparaît pas sur les photos.</p>
+    </div>
+  </section>
+
+  <!-- 6. Lumière -->
+  <section class="section notion" id="lumiere">
+    <svg class="forme" width="560" height="485" viewBox="0 0 560 485" style="right:-180px; bottom:-160px;" aria-hidden="true"><polygon points="280,0 560,485 0,485" fill="#202026"/></svg>
+    <div class="wrap lecture">
+      <p class="eyebrow">06 · Lumière</p>
+      <h2>Le contre-jour</h2>
+      <p>Quand la lumière vient de derrière le sujet, l’appareil s’expose pour le fond clair : le sujet sort sombre. C’est l’erreur classique des photos de groupe devant une fenêtre ou face au soleil.</p>
+      <figure><img src="../../assets/img/contrejour_avant_apres.jpg" alt="Photo de groupe en contre-jour, avant et après correction"></figure>
+      <p><strong>Pour l’éviter :</strong></p>
+      <ul>
+        <li>Changez d’angle pour avoir la lumière dans le dos ou sur le côté.</li>
+        <li>Corrigez l’exposition (+1 IL) pour éclaircir le sujet.</li>
+      </ul>
+      <p>Une photo en contre-jour se rattrape en retouche, mais en ajoutant du bruit dans les zones sombres.</p>
+      <div class="encadre"><strong>En soirée, il devient un atout.</strong> Aux soirées des associations, les lumières de scène derrière les gens créent des silhouettes et des halos. Réglez l’exposition sur les lumières : les silhouettes restent noires et l’ambiance ressort.</div>
+      <figure><img src="../../assets/img/contrejour_soiree.jpg" alt="Soirée d’association : silhouettes en contre-jour devant des lumières de scène"></figure>
+    </div>
+  </section>
+
+  <!-- À retenir -->
+  <section class="section alt" id="retenir">
+    <div class="forme anneau" style="width:560px; height:560px; right:-260px; top:-220px;"></div>
+    <div class="forme point" style="width:36px; height:36px; right:20%; top:120px;"></div>
+    <div class="wrap lecture">
+      <p class="eyebrow">À retenir</p>
+      <h2>Les quatre réflexes</h2>
+      <div class="cartes" style="grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); margin:28px 0 56px;">
+        <div class="carte"><h3 class="rouge-txt">M</h3><p>Manuel d’abord</p></div>
+        <div class="carte"><h3 class="rouge-txt">AWB</h3><p>Blancs en auto</p></div>
+        <div class="carte"><h3 class="rouge-txt">Grille</h3><p>Sujet sur un tiers</p></div>
+        <div class="carte"><h3 class="rouge-txt">AF-C</h3><p>Si le sujet bouge</p></div>
+      </div>
+
+      <h3>Exercice</h3>
+      <ul class="taches">
+        <li><label><input type="checkbox"><span>Faites un portrait en M à f/1.8 (ou le plus petit chiffre f de votre objectif), ISO 100, et réglez la vitesse avec l’indicateur d’exposition.</span></label></li>
+        <li><label><input type="checkbox"><span>Placez les yeux du sujet sur la ligne du haut de la grille.</span></label></li>
+        <li><label><input type="checkbox"><span>Refaites la même photo à f/11 et comparez le flou du fond.</span></label></li>
+        <li><label><input type="checkbox"><span>Photographiez quelqu’un qui marche, en AF-C, à 1/500 s ou plus.</span></label></li>
+      </ul>
+
+      <h3 style="margin-top:56px;">Testez-vous</h3>
+      <p class="muted">Cliquez sur une question pour voir la réponse.</p>
+      <div class="quiz">
+        <details><summary>Sur un objectif « 18-135 mm », que désigne 18-135 ?</summary><p>La focale. Deux chiffres : c’est un zoom.</p></details>
+        <details><summary>Quelle focale pour un portrait ?</summary><p>Entre 50 et 85 mm.</p></details>
+        <details><summary>Quelle ouverture laisse entrer le plus de lumière : f/1.8, f/5.6 ou f/11 ?</summary><p>f/1.8 : le plus petit chiffre.</p></details>
+        <details><summary>Sur l’A6400 (APS-C), un 50 mm cadre comme un…</summary><p>75 mm environ (50 × 1,5).</p></details>
+        <details><summary>Que signifient OSS, IS et VR ?</summary><p>La stabilisation, selon la marque (Sony, Canon, Nikon).</p></details>
+        <details><summary>Pour figer un sportif : 1/30 s ou 1/1000 s ?</summary><p>1/1000 s.</p></details>
+        <details><summary>Vitesse minimale pour photographier des personnes à main levée ?</summary><p>1/80 s.</p></details>
+        <details><summary>Que se passe-t-il quand on monte les ISO ?</summary><p>L’image s’éclaircit mais le bruit (grain) augmente.</p></details>
+        <details><summary>Par quel mode commencer pour tout maîtriser ?</summary><p>M, le mode manuel.</p></details>
+        <details><summary>Quel réglage laisse-t-on en automatique ?</summary><p>La balance des blancs (AWB).</p></details>
+        <details><summary>Sujet qui bouge : AF-S ou AF-C ?</summary><p>AF-C.</p></details>
+        <details><summary>En contre-jour, comment apparaît le sujet ?</summary><p>Sombre : l’appareil s’expose pour le fond clair.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rouge">
+    <div class="forme" style="width:420px; height:420px; right:-120px; top:-200px; border-radius:50%; border:6px solid var(--nuit);"></div>
+    <div class="wrap telecharge">
+      <div>
+        <p class="eyebrow">Le support</p>
+        <h2 style="margin:0;">Le diaporama complet</h2>
+      </div>
+      <a class="btn" style="background:var(--nuit); color:var(--craie); border-color:var(--nuit);" href="MiProd-formation-prise-de-vue.pptx" download>Télécharger (PPTX)</a>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <img src="../../assets/img/filigrane-blanc.png" alt="Filigrane MiProd">
+    <nav aria-label="Liens du pied de page">
+      <a href="../../">Accueil</a>
+      <a href="../">Formations</a>
+      <a href="../../charte/">Charte graphique</a>
+      <a href="https://planning.miprod.bastien-enjolras.org/">Planning</a>
+      <a href="https://auth.minitel.dev/">Nos photos</a>
+    </nav>
+    <span>MiProd · Club photo</span>
+  </div>
+</footer>
+
+</body>
+</html>

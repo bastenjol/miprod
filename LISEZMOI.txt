@@ -1,0 +1,32 @@
+Site MiProd - miprod.bastien-enjolras.org
+=========================================
+
+Site statique (HTML + CSS, sans serveur ni base de données) : copier tout ce
+dossier à la racine du domaine miprod.bastien-enjolras.org.
+
+Pages
+- index.html            Accueil : présentation, 3 espaces, galerie, accès aux photos
+- formations/index.html Liste des formations (une carte par formation)
+- formations/prise-de-vue/index.html  Fiche « Bien démarrer la prise de vue »
+- charte/index.html     Charte graphique (+ charte/MiProd-modele-diapositives.pptx,
+                        modèle PowerPoint à télécharger)
+
+À compléter
+1. Galerie : 10 photos dans assets/galerie/ (nommées d'après leur sujet, 1600 px de
+   large maximum). Dans index.html, chaque case a une classe :
+   haut = photo verticale, grand = photo horizontale, bandeau = toute la
+   largeur (soiree-contre-jour.jpg), milieu = soiree-portrait-duo.jpg, centrée
+   sur la 2e ligne. Pour changer une photo, déposer le nouveau fichier et
+   mettre son nom dans le src de la case, en gardant la même orientation.
+2. Diaporama : exporter le deck en PPTX et l'enregistrer sous
+   formations/prise-de-vue/MiProd-formation-prise-de-vue.pptx
+
+Ajouter une formation
+- Créer un dossier formations/<nom>/ sur le modèle de prise-de-vue/
+- Dans formations/index.html, copier le bloc <article class="formation">
+  et adapter le titre, le texte, l'image et les liens.
+
+Liens externes
+- Planning : https://planning.miprod.bastien-enjolras.org/
+  (le planning actuel doit d'abord être déplacé sur ce sous-domaine)
+- Photos   : https://auth.minitel.dev/ (connexion, puis Immich)

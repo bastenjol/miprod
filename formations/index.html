@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formations · MiProd</title>
+<meta name="description" content="Les formations du club photo MiProd : fiches à lire en ligne et diaporamas à télécharger.">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Nunito+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+  .liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+  .formation { display: flex; flex-direction: column; background: var(--graphite); border-radius: var(--rayon-carte); overflow: hidden; border-top: 5px solid var(--rouge); }
+  .formation .visuel { aspect-ratio: 16/9; background-size: cover; background-position: center; position: relative; }
+  .formation .corps { padding: 28px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .formation h2 { font-size: 28px; margin: 0; }
+  .formation p { color: var(--gris); margin: 0; }
+  .etiquettes { display: flex; gap: 8px; flex-wrap: wrap; }
+  .etiquettes span { font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--nuit); color: var(--craie); }
+  .formation .liens { display: flex; gap: 12px; flex-wrap: wrap; margin-top: auto; padding-top: 14px; }
+  .formation .liens .btn { padding: 10px 20px; font-size: 15px; }
+  .a-venir { border: 2px dashed rgba(169,167,163,.35); border-top: 5px solid rgba(169,167,163,.35); background: transparent; display: grid; place-items: center; text-align: center; min-height: 320px; padding: 28px; }
+  .a-venir h2 { color: var(--gris); }
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap">
+    <a class="marque" href="../"><img src="../assets/img/filigrane-personnage-blanc.png" alt=""><span>MiProd</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="../">Accueil</a>
+      <a href="./" aria-current="page">Formations</a>
+      <a href="../charte/">Charte graphique</a>
+      <a class="ext" href="https://planning.miprod.bastien-enjolras.org/">Planning</a>
+      <a class="ext" href="https://auth.minitel.dev/">Nos photos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="section haut" style="min-height:70vh;">
+    <div class="forme disque" style="width:600px; height:600px; right:-220px; top:-260px;"></div>
+    <div class="forme anneau fin" style="width:340px; height:340px; right:200px; top:-140px;"></div>
+    <div class="forme anneau" style="width:480px; height:480px; left:-280px; bottom:-300px;"></div>
+    <div class="wrap">
+      <p class="eyebrow monte">Le club apprend</p>
+      <h1 class="monte d1">Formations</h1>
+      <p class="lead monte d2" style="margin-bottom:48px;">Pour chaque formation du club : une fiche à lire en ligne, pratique si vous n’étiez pas là, et le diaporama à télécharger.</p>
+
+      <div class="liste monte d3">
+        <!-- Une formation = une carte. Pour en ajouter une : copier ce bloc, créer le dossier formations/<nom>/ -->
+        <article class="formation">
+          <div class="visuel" style="background-image:url(../assets/img/ouv_f18.jpg);"></div>
+          <div class="corps">
+            <span class="eyebrow" style="margin:0;">Prise de vue</span>
+            <h2>Bien démarrer la prise de vue</h2>
+            <p>Six notions pour quitter le mode Auto : objectif, exposition, modes, mise au point, cadrage et lumière.</p>
+            <div class="etiquettes"><span>Débutant</span><span>6 notions</span><span>Quiz</span></div>
+            <div class="liens">
+              <a class="btn" href="prise-de-vue/">Lire la fiche</a>
+              <a class="btn contour" href="prise-de-vue/MiProd-formation-prise-de-vue.pptx" download>Diaporama (PPTX)</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="formation a-venir">
+          <div>
+            <h2>Prochaine formation</h2>
+            <p>À venir. Les dates sont annoncées sur le <a href="https://planning.miprod.bastien-enjolras.org/">planning</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <img src="../assets/img/filigrane-blanc.png" alt="Filigrane MiProd">
+    <nav aria-label="Liens du pied de page">
+      <a href="../">Accueil</a>
+      <a href="../charte/">Charte graphique</a>
+      <a href="https://planning.miprod.bastien-enjolras.org/">Planning</a>
+      <a href="https://auth.minitel.dev/">Nos photos</a>
+    </nav>
+    <span>MiProd · Club photo</span>
+  </div>
+</footer>
+
+</body>
+</html>
