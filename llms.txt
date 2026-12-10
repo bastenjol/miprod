@@ -1,0 +1,20 @@
+# MiProd — Club photo
+
+> MiProd est le club photo et vidéo des élèves : formations à la prise de vue, charte graphique du club, planning des événements couverts et galerie de photos des membres. Le site est en français.
+
+## Pages
+
+- [Accueil](https://miprod.bastien-enjolras.org/): présentation du club, accès au planning et galerie de photos des membres
+- [Formations](https://miprod.bastien-enjolras.org/formations/): fiches à lire en ligne et diaporamas à télécharger
+- [Bien démarrer la prise de vue](https://miprod.bastien-enjolras.org/formations/prise-de-vue/): lire son objectif, triangle d'exposition (ouverture, vitesse, ISO), modes de l'appareil, mise au point, cadrage et lumière
+- [Charte graphique](https://miprod.bastien-enjolras.org/charte/): filigrane, couleurs, typographie (Nunito, Nunito Sans), formes, images et mise en page
+
+## Ressources
+
+- [Diaporama de la formation prise de vue (PPTX)](https://miprod.bastien-enjolras.org/formations/prise-de-vue/MiProd-formation-prise-de-vue.pptx)
+- [Modèle de diapositives MiProd (PPTX)](https://miprod.bastien-enjolras.org/charte/MiProd-modele-diapositives.pptx)
+
+## Optional
+
+- [Planning du club](https://miprod-planning.bastien-enjolras.org/): calendrier des événements, réservé aux membres (connexion requise)
+- [Menu de Bastien Enjolras](https://bastien-enjolras.org/): accès à ses autres sites

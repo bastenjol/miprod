@@ -6,9 +6,9 @@
 <title>Charte graphique · MiProd</title>
 <meta name="description" content="La charte graphique du club photo MiProd : filigrane, couleurs, typographie, formes, images et mise en page.">
 <link rel="icon" href="../assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Nunito+Sans:wght@400;600;700&display=swap">
+<!-- Polices hébergées sur le site (plus de feuille Google Fonts bloquante) -->
+<link rel="preload" href="../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 <style>
   /* Mise en page à sommaire latéral */
@@ -141,12 +141,12 @@
 
 <header class="entete">
   <div class="wrap" style="max-width:none;">
-    <a class="marque" href="../"><img src="../assets/img/filigrane-personnage-blanc.png" alt=""><span>MiProd</span></a>
+    <a class="marque" href="../"><img src="../assets/img/filigrane-personnage-blanc-132.webp" alt=""><span>MiProd</span></a>
     <nav class="nav" aria-label="Navigation principale">
       <a href="../">Accueil</a>
       <a href="../formations/">Formations</a>
       <a href="./" aria-current="page">Charte graphique</a>
-      <a class="ext" href="https://planning.miprod.bastien-enjolras.org/">Planning</a>
+      <a class="ext" href="https://miprod-planning.bastien-enjolras.org/">Planning</a>
       <a class="ext" href="https://auth.minitel.dev/">Nos photos</a>
     </nav>
   </div>
@@ -194,23 +194,23 @@
         <h2>Le filigrane</h2>
         <p class="intro-chap">Le personnage photographe et le nom MiProd forment notre seul logo. Il existe en deux versions, selon le fond.</p>
         <div class="logos">
-          <div class="logo-box sombre"><img src="../assets/img/filigrane-blanc.png" alt="Filigrane MiProd blanc"><small>BLANC · FONDS SOMBRES ET PHOTOS</small></div>
-          <div class="logo-box clair"><img src="../assets/img/filigrane-sombre.png" alt="Filigrane MiProd sombre"><small>SOMBRE · FONDS CLAIRS ET IMPRESSION</small></div>
+          <div class="logo-box sombre"><img src="../assets/img/filigrane-blanc.webp" alt="Filigrane MiProd blanc"><small>BLANC · FONDS SOMBRES ET PHOTOS</small></div>
+          <div class="logo-box clair"><img src="../assets/img/filigrane-sombre.webp" alt="Filigrane MiProd sombre"><small>SOMBRE · FONDS CLAIRS ET IMPRESSION</small></div>
         </div>
 
         <h3 style="margin-top:64px;">Le personnage seul</h3>
         <p class="muted" style="max-width:52ch;">Quand le nom MiProd est déjà écrit à côté (en-tête du site, signature, profil), on utilise le personnage sans son nom, pour ne pas l’écrire deux fois. Même règles de couleur : blanc sur fond sombre, sombre sur fond clair.</p>
         <div class="logos" style="margin-top:24px;">
-          <div class="logo-box sombre"><div class="duo"><img src="../assets/img/filigrane-personnage-blanc.png" alt="Personnage MiProd blanc, sans le nom"><span>MiProd</span></div><small>PERSONNAGE + NOM ÉCRIT À CÔTÉ</small></div>
-          <div class="logo-box clair"><div class="duo"><img src="../assets/img/filigrane-personnage-sombre.png" alt="Personnage MiProd sombre, sans le nom"><span style="color:var(--nuit);">MiProd</span></div><small>VERSION SOMBRE</small></div>
+          <div class="logo-box sombre"><div class="duo"><img src="../assets/img/filigrane-personnage-blanc.webp" alt="Personnage MiProd blanc, sans le nom"><span>MiProd</span></div><small>PERSONNAGE + NOM ÉCRIT À CÔTÉ</small></div>
+          <div class="logo-box clair"><div class="duo"><img src="../assets/img/filigrane-personnage-sombre.webp" alt="Personnage MiProd sombre, sans le nom"><span style="color:var(--nuit);">MiProd</span></div><small>VERSION SOMBRE</small></div>
         </div>
         <div class="regles">
-          <div class="regle oui"><div class="vis"><div class="forme anneau" style="width:130px;height:130px;"></div><img src="../assets/img/filigrane-blanc.png" alt="" style="height:96px; position:relative;"></div><h3>En grand sur la couverture</h3><p>Au moins 70 % de la hauteur, dans un anneau rouge.</p></div>
-          <div class="regle oui"><div class="vis" style="place-items:end;"><img src="../assets/img/filigrane-blanc.png" alt="" style="height:44px; opacity:.75; margin:0 14px 12px 0;"></div><h3>Petit en pied de page</h3><p>En bas à droite sur les autres pages. Opacité libre, mais toujours au-dessus de 50 %.</p></div>
-          <div class="regle non"><div class="vis"><img src="../assets/img/filigrane-blanc.png" alt="" style="transform:scaleX(1.6);"></div><h3>Ne pas déformer</h3><p>Toujours garder ses proportions.</p></div>
-          <div class="regle non"><div class="vis"><img src="../assets/img/filigrane-blanc.png" alt="" style="filter:sepia(1) saturate(6) hue-rotate(160deg);"></div><h3>Ne pas recolorer</h3><p>Blanc ou sombre, rien d’autre.</p></div>
-          <div class="regle non"><div class="vis"><img src="../assets/img/filigrane-blanc.png" alt="" style="border:3px solid var(--craie); padding:8px; border-radius:6px;"></div><h3>Pas de cadre</h3><p>Le filigrane respire, sans contour ajouté.</p></div>
-          <div class="regle non"><div class="vis" style="background:url(../assets/img/contrejour_soiree.jpg) center/cover;"><img src="../assets/img/filigrane-blanc.png" alt=""></div><h3>Pas sur une zone chargée</h3><p>Sur une photo, choisir une zone calme ou sombre.</p></div>
+          <div class="regle oui"><div class="vis"><div class="forme anneau" style="width:130px;height:130px;"></div><img src="../assets/img/filigrane-blanc.webp" alt="" style="height:96px; position:relative;"></div><h3>En grand sur la couverture</h3><p>Au moins 70 % de la hauteur, dans un anneau rouge.</p></div>
+          <div class="regle oui"><div class="vis" style="place-items:end;"><img src="../assets/img/filigrane-blanc.webp" alt="" style="height:44px; opacity:.75; margin:0 14px 12px 0;"></div><h3>Petit en pied de page</h3><p>En bas à droite sur les autres pages. Opacité libre, mais toujours au-dessus de 50 %.</p></div>
+          <div class="regle non"><div class="vis"><img src="../assets/img/filigrane-blanc.webp" alt="" style="transform:scaleX(1.6);"></div><h3>Ne pas déformer</h3><p>Toujours garder ses proportions.</p></div>
+          <div class="regle non"><div class="vis"><img src="../assets/img/filigrane-blanc.webp" alt="" style="filter:sepia(1) saturate(6) hue-rotate(160deg);"></div><h3>Ne pas recolorer</h3><p>Blanc ou sombre, rien d’autre.</p></div>
+          <div class="regle non"><div class="vis"><img src="../assets/img/filigrane-blanc.webp" alt="" style="border:3px solid var(--craie); padding:8px; border-radius:6px;"></div><h3>Pas de cadre</h3><p>Le filigrane respire, sans contour ajouté.</p></div>
+          <div class="regle non"><div class="vis" style="background:url(../assets/img/contrejour_soiree.webp) center/cover;"><img src="../assets/img/filigrane-blanc.webp" alt=""></div><h3>Pas sur une zone chargée</h3><p>Sur une photo, choisir une zone calme ou sombre.</p></div>
         </div>
       </div>
     </section>
@@ -321,10 +321,10 @@
         <h2>Les images</h2>
         <p class="intro-chap">Les photos des membres sont le cœur de nos supports. Elles doivent toujours se détacher du fond.</p>
         <div class="images">
-          <div class="img-cas"><div class="vis" style="background:url(../assets/img/ouv_f18.jpg) center 40%/cover;"><span class="pastille">f/1.8</span></div><h3>Photo recadrée, coins arrondis</h3><p>Elle remplit son cadre (coins de 16 px). Une pastille nuit et rouge peut indiquer le réglage.</p></div>
-          <div class="img-cas"><div class="vis" style="background:var(--papier);"><img src="../assets/img/molette.png" alt="Molette de modes posée sur une plaque claire" style="height:80%; width:auto;"></div><h3>Image noire sur plaque claire</h3><p>Schémas, boîtiers et molettes sans fond : toujours sur une plaque papier.</p></div>
-          <div class="img-cas"><div class="vis" style="background:var(--nuit); border:1px solid rgba(244,241,236,.1);"><img src="../assets/img/molette.png" alt="Molette de modes illisible sur fond sombre" style="height:80%; width:auto;"><span class="pastille" style="left:auto; right:14px;">✕</span></div><h3>À éviter : noir sur noir</h3><p>Sans plaque, l’image disparaît dans le fond nuit.</p></div>
-          <div class="img-cas"><div class="vis" style="background:linear-gradient(90deg, rgba(20,20,23,.92), rgba(20,20,23,0) 70%), url(../assets/img/contrejour_soiree.jpg) center/cover; place-items:center start; padding-left:22px;"><b style="font-family:var(--titre); font-size:24px; max-width:60%;">Le texte reste lisible</b></div><h3>Photo plein cadre</h3><p>Un dégradé nuit du côté du texte garantit la lecture.</p></div>
+          <div class="img-cas"><div class="vis" style="background:url(../assets/img/ouv_f18.webp) center 40%/cover;"><span class="pastille">f/1.8</span></div><h3>Photo recadrée, coins arrondis</h3><p>Elle remplit son cadre (coins de 16 px). Une pastille nuit et rouge peut indiquer le réglage.</p></div>
+          <div class="img-cas"><div class="vis" style="background:var(--papier);"><img src="../assets/img/molette.webp" alt="Molette de modes posée sur une plaque claire" style="height:80%; width:auto;"></div><h3>Image noire sur plaque claire</h3><p>Schémas, boîtiers et molettes sans fond : toujours sur une plaque papier.</p></div>
+          <div class="img-cas"><div class="vis" style="background:var(--nuit); border:1px solid rgba(244,241,236,.1);"><img src="../assets/img/molette.webp" alt="Molette de modes illisible sur fond sombre" style="height:80%; width:auto;"><span class="pastille" style="left:auto; right:14px;">✕</span></div><h3>À éviter : noir sur noir</h3><p>Sans plaque, l’image disparaît dans le fond nuit.</p></div>
+          <div class="img-cas"><div class="vis" style="background:linear-gradient(90deg, rgba(20,20,23,.92), rgba(20,20,23,0) 70%), url(../assets/img/contrejour_soiree.webp) center/cover; place-items:center start; padding-left:22px;"><b style="font-family:var(--titre); font-size:24px; max-width:60%;">Le texte reste lisible</b></div><h3>Photo plein cadre</h3><p>Un dégradé nuit du côté du texte garantit la lecture.</p></div>
         </div>
       </div>
     </section>
@@ -344,7 +344,7 @@
           <div class="bloc" style="left:6.67%; width:40%; background:var(--graphite); border-top:.4cqi solid var(--rouge);"></div>
           <div class="bloc" style="left:52%; width:41.3%; background:var(--papier);"></div>
           <span class="pied-d">02 · Le triangle d’exposition</span>
-          <img class="wm-d" src="../assets/img/filigrane-blanc.png" alt="">
+          <img class="wm-d" src="../assets/img/filigrane-blanc.webp" alt="">
           <span class="cote" style="left:1.2%; top:50%;">128</span>
           <span class="cote" style="right:1.2%; top:50%;">128</span>
           <span class="cote" style="left:50%; top:4.5%;">128</span>
@@ -398,11 +398,11 @@
 
 <footer class="pied">
   <div class="wrap" style="max-width:none;">
-    <img src="../assets/img/filigrane-blanc.png" alt="Filigrane MiProd">
+    <img src="../assets/img/filigrane-blanc.webp" alt="Filigrane MiProd">
     <nav aria-label="Liens du pied de page">
       <a href="../">Accueil</a>
       <a href="../formations/">Formations</a>
-      <a href="https://planning.miprod.bastien-enjolras.org/">Planning</a>
+      <a href="https://miprod-planning.bastien-enjolras.org/">Planning</a>
       <a href="https://auth.minitel.dev/">Nos photos</a>
     </nav>
     <span>MiProd · Club photo</span>

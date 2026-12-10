@@ -18,6 +18,10 @@ Pages
    largeur (soiree-contre-jour.jpg), milieu = soiree-portrait-duo.jpg, centrée
    sur la 2e ligne. Pour changer une photo, déposer le nouveau fichier et
    mettre son nom dans le src de la case, en gardant la même orientation.
+   Le site affiche des copies WebP (plus légères) : pour chaque photo, nom.webp
+   (1600 px max) et nom-800.webp (800 px de large), utilisées dans src et srcset.
+   Les JPEG et PNG d'origine restent dans les dossiers comme sources (et les PNG
+   du filigrane pour le téléchargement depuis la charte).
 2. Diaporama : exporter le deck en PPTX et l'enregistrer sous
    formations/prise-de-vue/MiProd-formation-prise-de-vue.pptx
 
@@ -27,6 +31,6 @@ Ajouter une formation
   et adapter le titre, le texte, l'image et les liens.
 
 Liens externes
-- Planning : https://planning.miprod.bastien-enjolras.org/
+- Planning : https://miprod-planning.bastien-enjolras.org/
   (le planning actuel doit d'abord être déplacé sur ce sous-domaine)
 - Photos   : https://auth.minitel.dev/ (connexion, puis Immich)

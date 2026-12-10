@@ -6,9 +6,9 @@
 <title>Formations · MiProd</title>
 <meta name="description" content="Les formations du club photo MiProd : fiches à lire en ligne et diaporamas à télécharger.">
 <link rel="icon" href="../assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Nunito+Sans:wght@400;600;700&display=swap">
+<!-- Polices hébergées sur le site (plus de feuille Google Fonts bloquante) -->
+<link rel="preload" href="../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 <style>
   .liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
@@ -29,12 +29,12 @@
 
 <header class="entete">
   <div class="wrap">
-    <a class="marque" href="../"><img src="../assets/img/filigrane-personnage-blanc.png" alt=""><span>MiProd</span></a>
+    <a class="marque" href="../"><img src="../assets/img/filigrane-personnage-blanc-132.webp" alt=""><span>MiProd</span></a>
     <nav class="nav" aria-label="Navigation principale">
       <a href="../">Accueil</a>
       <a href="./" aria-current="page">Formations</a>
       <a href="../charte/">Charte graphique</a>
-      <a class="ext" href="https://planning.miprod.bastien-enjolras.org/">Planning</a>
+      <a class="ext" href="https://miprod-planning.bastien-enjolras.org/">Planning</a>
       <a class="ext" href="https://auth.minitel.dev/">Nos photos</a>
     </nav>
   </div>
@@ -53,7 +53,7 @@
       <div class="liste monte d3">
         <!-- Une formation = une carte. Pour en ajouter une : copier ce bloc, créer le dossier formations/<nom>/ -->
         <article class="formation">
-          <div class="visuel" style="background-image:url(../assets/img/ouv_f18.jpg);"></div>
+          <div class="visuel" style="background-image:url(../assets/img/ouv_f18.webp);"></div>
           <div class="corps">
             <span class="eyebrow" style="margin:0;">Prise de vue</span>
             <h2>Bien démarrer la prise de vue</h2>
@@ -69,7 +69,7 @@
         <div class="formation a-venir">
           <div>
             <h2>Prochaine formation</h2>
-            <p>À venir. Les dates sont annoncées sur le <a href="https://planning.miprod.bastien-enjolras.org/">planning</a>.</p>
+            <p>À venir. Les dates sont annoncées sur le <a href="https://miprod-planning.bastien-enjolras.org/">planning</a>.</p>
           </div>
         </div>
       </div>
@@ -79,11 +79,11 @@
 
 <footer class="pied">
   <div class="wrap">
-    <img src="../assets/img/filigrane-blanc.png" alt="Filigrane MiProd">
+    <img src="../assets/img/filigrane-blanc.webp" alt="Filigrane MiProd">
     <nav aria-label="Liens du pied de page">
       <a href="../">Accueil</a>
       <a href="../charte/">Charte graphique</a>
-      <a href="https://planning.miprod.bastien-enjolras.org/">Planning</a>
+      <a href="https://miprod-planning.bastien-enjolras.org/">Planning</a>
       <a href="https://auth.minitel.dev/">Nos photos</a>
     </nav>
     <span>MiProd · Club photo</span>

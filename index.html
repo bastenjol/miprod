@@ -6,9 +6,9 @@
 <title>MiProd · Club photo</title>
 <meta name="description" content="MiProd, le club photo : formations, charte graphique, planning des événements et photos du club.">
 <link rel="icon" href="assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Nunito+Sans:wght@400;600;700&display=swap">
+<!-- Polices hébergées sur le site (plus de feuille Google Fonts bloquante) -->
+<link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
   /* Accueil */
@@ -52,12 +52,12 @@
 
 <header class="entete">
   <div class="wrap">
-    <a class="marque" href="./"><img src="assets/img/filigrane-personnage-blanc.png" alt=""><span>MiProd</span></a>
+    <a class="marque" href="./"><img src="assets/img/filigrane-personnage-blanc-132.webp" alt=""><span>MiProd</span></a>
     <nav class="nav" aria-label="Navigation principale">
       <a href="./" aria-current="page">Accueil</a>
       <a href="formations/">Formations</a>
       <a href="charte/">Charte graphique</a>
-      <a class="ext" href="https://planning.miprod.bastien-enjolras.org/">Planning</a>
+      <a class="ext" href="https://miprod-planning.bastien-enjolras.org/">Planning</a>
       <a class="ext" href="https://auth.minitel.dev/">Nos photos</a>
     </nav>
   </div>
@@ -72,14 +72,14 @@
     <div class="forme point sans-mobile" style="width:28px; height:28px; right:4%; top:46%;"></div>
     <div class="wrap">
       <div class="hero-logo monte">
-        <img src="assets/img/filigrane-blanc.png" alt="Filigrane MiProd : un personnage qui prend une photo, au-dessus du nom MiProd">
+        <img src="assets/img/filigrane-blanc.webp" alt="Filigrane MiProd : un personnage qui prend une photo, au-dessus du nom MiProd">
       </div>
       <div class="monte d1">
         <p class="eyebrow">Club photo</p>
         <h1>Sortir, déclencher, partager.</h1>
         <p class="lead">Le club photo MiProd en ligne : nos formations, notre charte graphique, le planning des événements et toutes nos photos.</p>
         <div class="btns">
-          <a class="btn" href="https://planning.miprod.bastien-enjolras.org/">Voir le planning</a>
+          <a class="btn" href="https://miprod-planning.bastien-enjolras.org/">Voir le planning</a>
           <a class="btn contour" href="#galerie">La galerie</a>
         </div>
       </div>
@@ -107,7 +107,7 @@
           <p>Filigrane, couleurs, typographie et formes : les règles pour que tous nos supports se ressemblent.</p>
           <span class="aller">Découvrir la charte →</span>
         </a>
-        <a class="carte" href="https://planning.miprod.bastien-enjolras.org/">
+        <a class="carte" href="https://miprod-planning.bastien-enjolras.org/">
           <span class="num">03 · Planning</span>
           <h3>Les prochains événements</h3>
           <p>Inscrivez-vous aux sorties et aux soirées. Sans compte, vous voyez déjà qui participe.</p>
@@ -125,16 +125,16 @@
       <h2>Nos images</h2>
       <p class="lead" style="margin-bottom:40px;">Une sélection de photos prises par les membres du club.</p>
       <div class="galerie">
-        <figure class="grand"><span>PHOTO 1</span><img src="assets/galerie/feu-d-artifice.jpg" alt="Feu d’artifice au-dessus d’une foule, de nuit" loading="lazy" style="object-position:center;" onerror="this.remove()"></figure>
-        <figure class="haut"><span>PHOTO 2</span><img src="assets/galerie/coucher-de-soleil-plage.jpg" alt="Silhouette sur un rocher face à la mer au coucher du soleil" loading="lazy" style="object-position:center;" onerror="this.remove()"></figure>
-        <figure class="haut"><span>PHOTO 3</span><img src="assets/galerie/trompettiste.jpg" alt="Musicien en uniforme jouant de la trompette" loading="lazy" style="object-position:center 30%;" onerror="this.remove()"></figure>
-        <figure class="haut"><span>PHOTO 4</span><img src="assets/galerie/reparation-velo.jpg" alt="Jeune homme penché sur une roue de vélo qu’il répare" loading="lazy" style="object-position:center;" onerror="this.remove()"></figure>
-        <figure class="grand milieu"><span>PHOTO 5</span><img src="assets/galerie/soiree-portrait-duo.jpg" alt="Deux jeunes femmes assises côte à côte à une table de soirée" loading="lazy" style="object-position:center 30%;" onerror="this.remove()"></figure>
-        <figure class="haut"><span>PHOTO 6</span><img src="assets/galerie/uniforme-epee.jpg" alt="Détail d’un uniforme : gant blanc et poignée d’épée dorée" loading="lazy" style="object-position:center;" onerror="this.remove()"></figure>
-        <figure class="haut"><span>PHOTO 7</span><img src="assets/galerie/cuisine-partagee.jpg" alt="Cuisine partagée autour de bols et de casseroles" loading="lazy" style="object-position:center;" onerror="this.remove()"></figure>
-        <figure class="haut"><span>PHOTO 8</span><img src="assets/galerie/robotique.jpg" alt="Trois personnes penchées sur une table de jeu lors d’un événement" loading="lazy" style="object-position:center;" onerror="this.remove()"></figure>
-        <figure class="grand"><span>PHOTO 9</span><img src="assets/galerie/portrait-led.jpg" alt="Portrait d’une jeune femme au chapeau sous des lumières LED roses et bleues" loading="lazy" style="object-position:center 35%;" onerror="this.remove()"></figure>
-        <figure class="bandeau"><span>PHOTO 10</span><img src="assets/galerie/soiree-contre-jour.jpg" alt="Soirée d’association : silhouettes en contre-jour devant des lumières de scène" loading="lazy" style="object-position:center 40%;" onerror="this.remove()"></figure>
+        <figure class="grand"><span>PHOTO 1</span><img src="assets/galerie/feu-d-artifice.webp" srcset="assets/galerie/feu-d-artifice-800.webp 800w, assets/galerie/feu-d-artifice.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Feu d’artifice au-dessus d’une foule, de nuit" loading="lazy" style="object-position:center;" onerror="this.remove()"></figure>
+        <figure class="haut"><span>PHOTO 2</span><img src="assets/galerie/coucher-de-soleil-plage.webp" srcset="assets/galerie/coucher-de-soleil-plage-800.webp 800w, assets/galerie/coucher-de-soleil-plage.webp 1600w" sizes="(max-width: 860px) 50vw, 25vw" alt="Silhouette sur un rocher face à la mer au coucher du soleil" loading="lazy" style="object-position:center;" onerror="this.remove()"></figure>
+        <figure class="haut"><span>PHOTO 3</span><img src="assets/galerie/trompettiste.webp" srcset="assets/galerie/trompettiste-800.webp 800w, assets/galerie/trompettiste.webp 1600w" sizes="(max-width: 860px) 50vw, 25vw" alt="Musicien en uniforme jouant de la trompette" loading="lazy" style="object-position:center 30%;" onerror="this.remove()"></figure>
+        <figure class="haut"><span>PHOTO 4</span><img src="assets/galerie/reparation-velo.webp" srcset="assets/galerie/reparation-velo-800.webp 800w, assets/galerie/reparation-velo.webp 1600w" sizes="(max-width: 860px) 50vw, 25vw" alt="Jeune homme penché sur une roue de vélo qu’il répare" loading="lazy" style="object-position:center;" onerror="this.remove()"></figure>
+        <figure class="grand milieu"><span>PHOTO 5</span><img src="assets/galerie/soiree-portrait-duo.webp" srcset="assets/galerie/soiree-portrait-duo-800.webp 800w, assets/galerie/soiree-portrait-duo.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Deux jeunes femmes assises côte à côte à une table de soirée" loading="lazy" style="object-position:center 30%;" onerror="this.remove()"></figure>
+        <figure class="haut"><span>PHOTO 6</span><img src="assets/galerie/uniforme-epee.webp" srcset="assets/galerie/uniforme-epee-800.webp 800w, assets/galerie/uniforme-epee.webp 1600w" sizes="(max-width: 860px) 50vw, 25vw" alt="Détail d’un uniforme : gant blanc et poignée d’épée dorée" loading="lazy" style="object-position:center;" onerror="this.remove()"></figure>
+        <figure class="haut"><span>PHOTO 7</span><img src="assets/galerie/cuisine-partagee.webp" srcset="assets/galerie/cuisine-partagee-800.webp 800w, assets/galerie/cuisine-partagee.webp 1600w" sizes="(max-width: 860px) 50vw, 25vw" alt="Cuisine partagée autour de bols et de casseroles" loading="lazy" style="object-position:center;" onerror="this.remove()"></figure>
+        <figure class="haut"><span>PHOTO 8</span><img src="assets/galerie/robotique.webp" srcset="assets/galerie/robotique-800.webp 800w, assets/galerie/robotique.webp 1600w" sizes="(max-width: 860px) 50vw, 25vw" alt="Trois personnes penchées sur une table de jeu lors d’un événement" loading="lazy" style="object-position:center;" onerror="this.remove()"></figure>
+        <figure class="grand"><span>PHOTO 9</span><img src="assets/galerie/portrait-led.webp" srcset="assets/galerie/portrait-led-800.webp 800w, assets/galerie/portrait-led.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Portrait d’une jeune femme au chapeau sous des lumières LED roses et bleues" loading="lazy" style="object-position:center 35%;" onerror="this.remove()"></figure>
+        <figure class="bandeau"><span>PHOTO 10</span><img src="assets/galerie/soiree-contre-jour.webp" srcset="assets/galerie/soiree-contre-jour-800.webp 800w, assets/galerie/soiree-contre-jour.webp 1600w" sizes="100vw" alt="Soirée d’association : silhouettes en contre-jour devant des lumières de scène" loading="lazy" style="object-position:center 40%;" onerror="this.remove()"></figure>
       </div>
     </div>
   </section>
@@ -160,11 +160,11 @@
 
 <footer class="pied">
   <div class="wrap">
-    <img src="assets/img/filigrane-blanc.png" alt="Filigrane MiProd">
+    <img src="assets/img/filigrane-blanc.webp" alt="Filigrane MiProd">
     <nav aria-label="Liens du pied de page">
       <a href="formations/">Formations</a>
       <a href="charte/">Charte graphique</a>
-      <a href="https://planning.miprod.bastien-enjolras.org/">Planning</a>
+      <a href="https://miprod-planning.bastien-enjolras.org/">Planning</a>
       <a href="https://auth.minitel.dev/">Nos photos</a>
     </nav>
     <span>MiProd · Club photo</span>

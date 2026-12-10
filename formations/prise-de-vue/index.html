@@ -6,9 +6,9 @@
 <title>Bien démarrer la prise de vue · Formations · MiProd</title>
 <meta name="description" content="La formation prise de vue du club MiProd : objectif, triangle d’exposition, modes, mise au point, cadrage et lumière.">
 <link rel="icon" href="../../assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Nunito+Sans:wght@400;600;700&display=swap">
+<!-- Polices hébergées sur le site (plus de feuille Google Fonts bloquante) -->
+<link rel="preload" href="../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/site.css">
 <style>
   .lecture { max-width: 860px; }
@@ -44,12 +44,12 @@
 
 <header class="entete">
   <div class="wrap">
-    <a class="marque" href="../../"><img src="../../assets/img/filigrane-personnage-blanc.png" alt=""><span>MiProd</span></a>
+    <a class="marque" href="../../"><img src="../../assets/img/filigrane-personnage-blanc-132.webp" alt=""><span>MiProd</span></a>
     <nav class="nav" aria-label="Navigation principale">
       <a href="../../">Accueil</a>
       <a href="../" aria-current="page">Formations</a>
       <a href="../../charte/">Charte graphique</a>
-      <a class="ext" href="https://planning.miprod.bastien-enjolras.org/">Planning</a>
+      <a class="ext" href="https://miprod-planning.bastien-enjolras.org/">Planning</a>
       <a class="ext" href="https://auth.minitel.dev/">Nos photos</a>
     </nav>
   </div>
@@ -87,7 +87,7 @@
       <p class="eyebrow">01 · L’objectif</p>
       <h2>Lire son objectif</h2>
       <p>Tout ce qu’il faut savoir sur un objectif est écrit dessus, sur la bague avant ou sur le fût. Exemple : 70-300 mm, 1:2.8, IS, ⌀ 77 mm.</p>
-      <figure><div class="plaque" style="max-width:420px; margin:0 auto; border-radius:50%; padding:24px;"><img src="../../assets/img/objectif.png" alt="Objectif vu de face avec ses inscriptions : focale, ouverture, diamètre de filtre"></div></figure>
+      <figure><div class="plaque" style="max-width:420px; margin:0 auto; border-radius:50%; padding:24px;"><img src="../../assets/img/objectif.webp" alt="Objectif vu de face avec ses inscriptions : focale, ouverture, diamètre de filtre"></div></figure>
       <div class="defile">
         <table class="tableau">
           <thead><tr><th>Inscription</th><th>Exemple</th><th>Ce que ça veut dire</th></tr></thead>
@@ -114,7 +114,7 @@
       <p class="eyebrow">02 · Exposition</p>
       <h2>Le triangle d’exposition</h2>
       <p>Trois réglages décident de la luminosité d’une photo : l’ouverture, la vitesse et les ISO. Chacun a aussi un effet sur l’image. Si vous en changez un, compensez avec un autre.</p>
-      <figure><div class="plaque" style="max-width:520px; margin:0 auto;"><img src="../../assets/img/triangle_exposition.png" alt="Schéma du triangle d’exposition : ouverture du diaphragme, vitesse d’obturation et sensibilité ISO"></div></figure>
+      <figure><div class="plaque" style="max-width:520px; margin:0 auto;"><img src="../../assets/img/triangle_exposition.webp" alt="Schéma du triangle d’exposition : ouverture du diaphragme, vitesse d’obturation et sensibilité ISO"></div></figure>
       <div class="defile">
         <table class="tableau">
           <thead><tr><th>Réglage</th><th>Plus de lumière</th><th>Effet secondaire</th></tr></thead>
@@ -130,8 +130,8 @@
       <p>C’est la taille du trou qui laisse passer la lumière. <strong>Petit chiffre = grande ouverture.</strong> À f/1.8, beaucoup de lumière et un fond très flou : idéal pour un portrait ou une fleur. À f/11, tout est net du premier plan à l’horizon : idéal pour un paysage (f/8 à f/11).</p>
       <figure>
         <div class="deux">
-          <div style="position:relative;"><img src="../../assets/img/ouv_f18.jpg" alt="Camélia net devant un fond très flou, à f/1.8"><span class="pastille" style="position:absolute; left:14px; top:14px; background:rgba(20,20,23,.85); color:var(--rouge); border-radius:999px; padding:4px 16px; font-family:var(--titre); font-weight:800;">f/1.8</span></div>
-          <div style="position:relative;"><img src="../../assets/img/ouv_f11.jpg" alt="Montagne enneigée nette de bout en bout, à f/11"><span style="position:absolute; left:14px; top:14px; background:rgba(20,20,23,.85); color:var(--rouge); border-radius:999px; padding:4px 16px; font-family:var(--titre); font-weight:800;">f/11</span></div>
+          <div style="position:relative;"><img src="../../assets/img/ouv_f18.webp" alt="Camélia net devant un fond très flou, à f/1.8"><span class="pastille" style="position:absolute; left:14px; top:14px; background:rgba(20,20,23,.85); color:var(--rouge); border-radius:999px; padding:4px 16px; font-family:var(--titre); font-weight:800;">f/1.8</span></div>
+          <div style="position:relative;"><img src="../../assets/img/ouv_f11.webp" alt="Montagne enneigée nette de bout en bout, à f/11"><span style="position:absolute; left:14px; top:14px; background:rgba(20,20,23,.85); color:var(--rouge); border-radius:999px; padding:4px 16px; font-family:var(--titre); font-weight:800;">f/11</span></div>
         </div>
         <figcaption>Photos de membres du club.</figcaption>
       </figure>
@@ -140,8 +140,8 @@
       <p>C’est le temps pendant lequel le capteur reçoit la lumière. Au 1/1000 s, le mouvement est figé. À 30 s, tout ce qui bouge laisse une traînée. Ce flou peut être voulu, comme pour cette descente aux flambeaux : la pose longue dessine les torches en lignes de lumière. Une pose longue se fait toujours sur trépied.</p>
       <figure>
         <div class="deux">
-          <div style="position:relative;"><img src="../../assets/img/vit_1000.jpg" alt="Chien figé en plein saut, au 1/1000 s"><span style="position:absolute; left:14px; top:14px; background:rgba(20,20,23,.85); color:var(--rouge); border-radius:999px; padding:4px 16px; font-family:var(--titre); font-weight:800;">1/1000 s</span></div>
-          <div style="position:relative;"><img src="../../assets/img/vit_30s.jpg" alt="Descente aux flambeaux de nuit, traînées lumineuses rouges, pose de 30 s"><span style="position:absolute; left:14px; top:14px; background:rgba(20,20,23,.85); color:var(--rouge); border-radius:999px; padding:4px 16px; font-family:var(--titre); font-weight:800;">30 s</span></div>
+          <div style="position:relative;"><img src="../../assets/img/vit_1000.webp" alt="Chien figé en plein saut, au 1/1000 s"><span style="position:absolute; left:14px; top:14px; background:rgba(20,20,23,.85); color:var(--rouge); border-radius:999px; padding:4px 16px; font-family:var(--titre); font-weight:800;">1/1000 s</span></div>
+          <div style="position:relative;"><img src="../../assets/img/vit_30s.webp" alt="Descente aux flambeaux de nuit, traînées lumineuses rouges, pose de 30 s"><span style="position:absolute; left:14px; top:14px; background:rgba(20,20,23,.85); color:var(--rouge); border-radius:999px; padding:4px 16px; font-family:var(--titre); font-weight:800;">30 s</span></div>
         </div>
         <figcaption>Photos de membres du club.</figcaption>
       </figure>
@@ -149,7 +149,7 @@
 
       <h3>Sensibilité ISO</h3>
       <p>Monter les ISO éclaircit l’image mais ajoute du bruit, un grain visible surtout dans les zones sombres et le ciel. À ISO 800, l’image reste propre ; à ISO 8000, le grain se voit nettement. <strong>Montez les ISO en dernier</strong>, quand l’ouverture et la vitesse ne suffisent plus.</p>
-      <figure><img src="../../assets/img/iso_comparaison.jpg" alt="Même paysage à ISO 800, 2000, 3200 et 8000 : le grain augmente"><figcaption>Image : CanonCameraGeek.com</figcaption></figure>
+      <figure><img src="../../assets/img/iso_comparaison.webp" alt="Même paysage à ISO 800, 2000, 3200 et 8000 : le grain augmente"><figcaption>Image : CanonCameraGeek.com</figcaption></figure>
     </div>
   </section>
 
@@ -160,7 +160,7 @@
       <p class="eyebrow">03 · Les modes</p>
       <h2>Les modes M, A, S, P</h2>
       <p>La molette des modes décide qui règle quoi : vous ou l’appareil. A et S chez Sony et Nikon, Av et Tv chez Canon.</p>
-      <figure><div class="plaque" style="max-width:420px; margin:0 auto; border-radius:50%; aspect-ratio:1; display:grid; place-items:center;"><img src="../../assets/img/molette.png" alt="Molette de modes avec les positions AUTO, M, S, A, P" style="width:86%;"></div></figure>
+      <figure><div class="plaque" style="max-width:420px; margin:0 auto; border-radius:50%; aspect-ratio:1; display:grid; place-items:center;"><img src="../../assets/img/molette.webp" alt="Molette de modes avec les positions AUTO, M, S, A, P" style="width:86%;"></div></figure>
       <div class="defile">
         <table class="tableau">
           <thead><tr><th>Mode</th><th>Vous réglez</th><th>L’appareil règle</th></tr></thead>
@@ -189,7 +189,7 @@
         <div class="carte"><span class="num">AF-C · CONTINU</span><h3>Sujet qui bouge</h3><p>L’appareil suit le sujet tant que le déclencheur reste à mi-course.</p></div>
       </div>
       <p>Sur l’A6400, le mode se règle avec le bouton AF/MF, en haut à droite au dos du boîtier, juste au-dessus du bouton Fn.</p>
-      <figure><img src="../../assets/img/a6400_bouton_af_mf.jpg" alt="Dos du Sony A6400, le bouton AF/MF entouré en rouge"></figure>
+      <figure><img src="../../assets/img/a6400_bouton_af_mf.webp" alt="Dos du Sony A6400, le bouton AF/MF entouré en rouge"></figure>
       <h3>Les zones de mise au point</h3>
       <div class="defile">
         <table class="tableau">
@@ -213,7 +213,7 @@
       <p class="eyebrow">05 · Cadrage</p>
       <h2>La règle des tiers</h2>
       <p>Divisez l’image en neuf cases égales avec deux lignes horizontales et deux verticales. Placez le sujet sur une ligne ou à une intersection plutôt qu’au centre : la photo devient plus vivante. Portrait : les yeux sur la ligne du haut. Paysage : l’horizon sur une ligne, jamais au milieu.</p>
-      <figure><img src="../../assets/img/regle_des_tiers.jpg" alt="Même photo sans puis avec la règle des tiers"><figcaption>À gauche sans la règle des tiers, à droite avec.</figcaption></figure>
+      <figure><img src="../../assets/img/regle_des_tiers.webp" alt="Même photo sans puis avec la règle des tiers"><figcaption>À gauche sans la règle des tiers, à droite avec.</figcaption></figure>
       <h3>Afficher la grille sur l’A6400</h3>
       <ol>
         <li>Appuyez sur <strong>MENU</strong>.</li>
@@ -231,7 +231,7 @@
       <p class="eyebrow">06 · Lumière</p>
       <h2>Le contre-jour</h2>
       <p>Quand la lumière vient de derrière le sujet, l’appareil s’expose pour le fond clair : le sujet sort sombre. C’est l’erreur classique des photos de groupe devant une fenêtre ou face au soleil.</p>
-      <figure><img src="../../assets/img/contrejour_avant_apres.jpg" alt="Photo de groupe en contre-jour, avant et après correction"></figure>
+      <figure><img src="../../assets/img/contrejour_avant_apres.webp" alt="Photo de groupe en contre-jour, avant et après correction"></figure>
       <p><strong>Pour l’éviter :</strong></p>
       <ul>
         <li>Changez d’angle pour avoir la lumière dans le dos ou sur le côté.</li>
@@ -239,7 +239,7 @@
       </ul>
       <p>Une photo en contre-jour se rattrape en retouche, mais en ajoutant du bruit dans les zones sombres.</p>
       <div class="encadre"><strong>En soirée, il devient un atout.</strong> Aux soirées des associations, les lumières de scène derrière les gens créent des silhouettes et des halos. Réglez l’exposition sur les lumières : les silhouettes restent noires et l’ambiance ressort.</div>
-      <figure><img src="../../assets/img/contrejour_soiree.jpg" alt="Soirée d’association : silhouettes en contre-jour devant des lumières de scène"></figure>
+      <figure><img src="../../assets/img/contrejour_soiree.webp" alt="Soirée d’association : silhouettes en contre-jour devant des lumières de scène"></figure>
     </div>
   </section>
 
@@ -298,12 +298,12 @@
 
 <footer class="pied">
   <div class="wrap">
-    <img src="../../assets/img/filigrane-blanc.png" alt="Filigrane MiProd">
+    <img src="../../assets/img/filigrane-blanc.webp" alt="Filigrane MiProd">
     <nav aria-label="Liens du pied de page">
       <a href="../../">Accueil</a>
       <a href="../">Formations</a>
       <a href="../../charte/">Charte graphique</a>
-      <a href="https://planning.miprod.bastien-enjolras.org/">Planning</a>
+      <a href="https://miprod-planning.bastien-enjolras.org/">Planning</a>
       <a href="https://auth.minitel.dev/">Nos photos</a>
     </nav>
     <span>MiProd · Club photo</span>
