@@ -1,5 +1,5 @@
 // MiProd — les formes géométriques du fond bougent avec le défilement (effet de profondeur).
-// Chaque forme glisse à sa propre vitesse ; les triangles tournent légèrement.
+// Chaque forme glisse à sa propre vitesse et grandit au fil du défilement ; les triangles tournent légèrement.
 // Désactivé si le visiteur a demandé de réduire les animations.
 (() => {
   if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -16,6 +16,7 @@
       vy: (point ? 140 : triangle ? 90 : anneau ? 110 : 60) * sens,   // déplacement vertical max (px)
       vx: anneau ? 30 * -sens : 0,                                    // léger glissement latéral des anneaux
       rot: triangle ? 18 * sens : 0,                                  // rotation max des triangles (degrés)
+      zoom: point ? 0.35 : triangle ? 0.12 : anneau ? 0.15 : 0.18,      // agrandissement : de 1 - zoom à 1 + zoom
     };
   });
 
@@ -30,7 +31,8 @@
       let p = (h / 2 - (r.top + r.height / 2)) / ((h + r.height) / 2);
       p = Math.max(-1, Math.min(1, p));
       it.el.style.transform = `translate3d(${(it.vx * p).toFixed(1)}px, ${(it.vy * p).toFixed(1)}px, 0)` +
-                              (it.rot ? ` rotate(${(it.rot * p).toFixed(2)}deg)` : '');
+                              (it.rot ? ` rotate(${(it.rot * p).toFixed(2)}deg)` : '') +
+                              ` scale(${(1 + it.zoom * p).toFixed(3)})`;
     }
   };
   const demande = () => { if (!attente) { attente = true; requestAnimationFrame(maj); } };
