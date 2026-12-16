@@ -16,7 +16,7 @@
   // Formes « ancrées » (classe ancre : le rond gris et le cercle rouge en haut à droite des pages) :
   // elles restent dans leur coin, à leur taille normale en haut de page, et grandissent en descendant.
   const ANCRE = { anneau: 1.4, disque: 1.1 };   // 1.4 = jusqu'à 2,6 fois la taille, 1.1 = 2,1 fois
-  // Formes « géantes » (classe geant : l'anneau sous les cartes de l'accueil) : leur diamètre grandit
+  // Formes « géantes » (classe geant : l'anneau sous les cartes et le rond gris de la galerie) : leur diamètre grandit
   // jusqu'à GEANT fois la largeur de la page, autour de leur centre, sans épaissir le trait.
   const GEANT = 1;
 
