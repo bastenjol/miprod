@@ -13,6 +13,9 @@
     anneau:   { vy: 260, vx: 140, rot: 0,  zoom: 1.0 },
     disque:   { vy: 200, vx: 100, rot: 0,  zoom: 0.9 },
   };
+  // Formes « ancrées » (classe ancre : le rond gris et le cercle rouge en haut à droite des pages) :
+  // elles restent dans leur coin, à leur taille normale en haut de page, et grandissent en descendant.
+  const ANCRE = { anneau: 1.4, disque: 1.1 };   // 1.4 = jusqu'à 2,6 fois la taille, 1.1 = 2,1 fois
 
   // Formes du fond (enfants directs d'une section) et formes d'illustration de la charte
   // (dans un cadre) : ces dernières bougent moins pour rester dans leur cadre.
@@ -31,6 +34,10 @@
   const items = [...fond.map(el => [el, 1]), ...cadres.map(el => [el, 0.18])].map(([el, force], i) => {
     const r = REGLAGES[type(el)];
     const sens = i % 2 ? -1 : 1;                  // une forme sur deux part dans l'autre sens
+    if (el.classList.contains('ancre')) {
+      return { el, section: el.closest('section') || el.parentElement, visible: false, ancre: true,
+               zoom: ANCRE[type(el)] || 1.1 };
+    }
     return {
       el, section: el.closest('section') || el.parentElement, visible: false,
       vy: r.vy * sens * force,
@@ -54,6 +61,12 @@
       // -1 au début de cette plage, +1 à la fin
       let p = fin > debut ? ((y - debut) / (fin - debut)) * 2 - 1 : 0;
       p = Math.max(-1, Math.min(1, p));
+      if (it.ancre) {
+        // 0 en haut de page (taille normale), 1 quand la section a fini de défiler (taille maximale)
+        const q = (p + 1) / 2;
+        it.el.style.transform = `scale(${Math.pow(2, it.zoom * q).toFixed(3)})`;
+        continue;
+      }
       it.el.style.transform =
         `translate3d(${(it.vx * p).toFixed(1)}px, ${(it.vy * p).toFixed(1)}px, 0)` +
         (it.rot ? ` rotate(${(it.rot * p).toFixed(2)}deg)` : '') +
