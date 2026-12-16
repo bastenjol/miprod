@@ -1,38 +1,63 @@
-// MiProd — les formes géométriques du fond bougent avec le défilement (effet de profondeur).
-// Chaque forme glisse à sa propre vitesse et grandit au fil du défilement ; les triangles tournent légèrement.
+// MiProd — les formes géométriques bougent avec le défilement, sur toutes les pages.
+// Chaque forme glisse (verticalement et latéralement) à sa propre vitesse et grandit
+// fortement au fil du défilement ; les triangles tournent.
 // Désactivé si le visiteur a demandé de réduire les animations.
 (() => {
   if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const formes = [...document.querySelectorAll('section > .forme')];
-  if (!formes.length) return;
 
-  const items = formes.map((el, i) => {
-    const triangle = el.tagName.toLowerCase() === 'svg';
-    const point = el.classList.contains('point');
-    const anneau = el.classList.contains('anneau') || /border:/.test(el.getAttribute('style') || '');
+  // Réglages : déplacements en px, rotation en degrés, agrandissement en « puissance de 2 »
+  // (zoom 1 = la forme passe de 50 % à 200 % de sa taille entre l'entrée et la sortie de l'écran).
+  const REGLAGES = {
+    point:    { vy: 320, vx: 120, rot: 0,  zoom: 1.3 },
+    triangle: { vy: 240, vx: 110, rot: 50, zoom: 0.9 },
+    anneau:   { vy: 260, vx: 140, rot: 0,  zoom: 1.0 },
+    disque:   { vy: 200, vx: 100, rot: 0,  zoom: 0.9 },
+  };
+
+  // Formes du fond (enfants directs d'une section) et formes d'illustration de la charte
+  // (dans un cadre) : ces dernières bougent moins pour rester dans leur cadre.
+  const fond = [...document.querySelectorAll('section > .forme')];
+  const cadres = [...document.querySelectorAll('.vis > .forme, .forme-demo .zone > *')];
+  if (!fond.length && !cadres.length) return;
+
+  const type = el => {
+    if (el.tagName.toLowerCase() === 'svg' || el.querySelector('svg, polygon')) return 'triangle';
+    if (el.classList.contains('point')) return 'point';
+    const st = el.getAttribute('style') || '';
+    if (el.classList.contains('anneau') || /border:/.test(st)) return 'anneau';
+    return 'disque';
+  };
+
+  const items = [...fond.map(el => [el, 1]), ...cadres.map(el => [el, 0.18])].map(([el, force], i) => {
+    const r = REGLAGES[type(el)];
     const sens = i % 2 ? -1 : 1;                  // une forme sur deux part dans l'autre sens
     return {
-      el, section: el.parentElement, visible: false,
-      vy: (point ? 140 : triangle ? 90 : anneau ? 110 : 60) * sens,   // déplacement vertical max (px)
-      vx: anneau ? 30 * -sens : 0,                                    // léger glissement latéral des anneaux
-      rot: triangle ? 18 * sens : 0,                                  // rotation max des triangles (degrés)
-      zoom: point ? 0.35 : triangle ? 0.12 : anneau ? 0.15 : 0.18,      // agrandissement : de 1 - zoom à 1 + zoom
+      el, section: el.closest('section') || el.parentElement, visible: false,
+      vy: r.vy * sens * force,
+      vx: r.vx * (i % 3 === 0 ? 1 : -1) * sens * force,
+      rot: r.rot * sens,
+      zoom: r.zoom * (force < 1 ? 0.35 : 1),
     };
   });
 
   let attente = false;
   const maj = () => {
     attente = false;
-    const h = innerHeight;
+    const h = innerHeight, y = scrollY;
+    const yMax = Math.max(1, document.documentElement.scrollHeight - h);
     for (const it of items) {
       if (!it.visible) continue;
       const r = it.section.getBoundingClientRect();
-      // -1 quand la section entre par le bas, 0 au centre de l'écran, +1 quand elle sort par le haut
-      let p = (h / 2 - (r.top + r.height / 2)) / ((h + r.height) / 2);
+      // Plage de défilement pendant laquelle la section est à l'écran, limitée à ce que la page
+      // permet réellement (la 1re section est déjà visible en haut, la dernière ne sort jamais).
+      const debut = Math.max(0, r.top + y - h), fin = Math.min(yMax, r.top + y + r.height);
+      // -1 au début de cette plage, +1 à la fin
+      let p = fin > debut ? ((y - debut) / (fin - debut)) * 2 - 1 : 0;
       p = Math.max(-1, Math.min(1, p));
-      it.el.style.transform = `translate3d(${(it.vx * p).toFixed(1)}px, ${(it.vy * p).toFixed(1)}px, 0)` +
-                              (it.rot ? ` rotate(${(it.rot * p).toFixed(2)}deg)` : '') +
-                              ` scale(${(1 + it.zoom * p).toFixed(3)})`;
+      it.el.style.transform =
+        `translate3d(${(it.vx * p).toFixed(1)}px, ${(it.vy * p).toFixed(1)}px, 0)` +
+        (it.rot ? ` rotate(${(it.rot * p).toFixed(2)}deg)` : '') +
+        ` scale(${Math.pow(2, it.zoom * p).toFixed(3)})`;
     }
   };
   const demande = () => { if (!attente) { attente = true; requestAnimationFrame(maj); } };
@@ -41,7 +66,7 @@
   const io = new IntersectionObserver(entrees => {
     for (const e of entrees) for (const it of items) if (it.section === e.target) it.visible = e.isIntersecting;
     demande();
-  }, { rootMargin: '100px 0px' });
+  }, { rootMargin: '200px 0px' });
   new Set(items.map(it => it.section)).forEach(s => io.observe(s));
   for (const it of items) it.el.style.willChange = 'transform';
 
